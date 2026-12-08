@@ -4,7 +4,7 @@
     from sqlalchemy.orm import Session
 
     from app.database import get_db
-    from app.dependencies import get_current_user
+    from appgit merge origin/main.dependencies import get_current_user
     from app.models.user import User
     from app.models.kudos import Kudos
     from app.services.kudos_service import get_week_details
