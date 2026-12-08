@@ -1,6 +1,5 @@
+from pydantic import BaseModel, EmailStr, Field
 from typing import Literal
-
-from pydantic import BaseModel, EmailStr, Field, ConfigDict
 
 
 CampusName = Literal[
@@ -23,7 +22,7 @@ class SignupSchema(BaseModel):
 
 class LoginSchema(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(min_length=1, max_length=72)
 
 
 class TokenResponse(BaseModel):
@@ -32,11 +31,11 @@ class TokenResponse(BaseModel):
 
 
 class UserResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
     id: int
     name: str
     email: EmailStr
     campus: str
     role: str
-    is_active: bool
+
+    class Config:
+        from_attributes = True
