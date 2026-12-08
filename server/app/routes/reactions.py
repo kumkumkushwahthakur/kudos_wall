@@ -1,18 +1,17 @@
-    from fastapi import APIRouter, Depends, HTTPException
-    from sqlalchemy.orm import Session
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
 
-    from app.database import get_db
-    from app.dependencies import get_current_user
-    from app.models.user import User
-    from app.models.kudos import Kudos
-    from app.models.reaction import Reaction
-    from app.schemas.reaction import ReactionSchema
+from app.database import get_db
+from app.dependencies import get_current_user
+from app.models.user import User
+from app.models.kudos import Kudos
+from app.models.reaction import Reaction
+from app.schemas.reaction import ReactionSchema
 
-    router = APIRouter(prefix="/api/reactions", tags=["Reactions"])
+router = APIRouter(prefix="/api/reactions", tags=["Reactions"])
 
-
-    @router.post("/{kudos_id}")
-    def toggle_reaction(
+@router.post("/{kudos_id}")
+def toggle_reaction(
         kudos_id: int,
         data: ReactionSchema,
         db: Session = Depends(get_db),
@@ -58,8 +57,8 @@
         }
 
 
-    @router.get("/{kudos_id}")
-    def get_reactions(
+@router.get("/{kudos_id}")
+def get_reactions(
         kudos_id: int,
         db: Session = Depends(get_db),
         current_user: User = Depends(get_current_user)
@@ -80,4 +79,4 @@
                 counts.get(reaction.reaction_type, 0) + 1
             )
 
-        return counts
+            return counts

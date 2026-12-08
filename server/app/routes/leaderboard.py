@@ -1,19 +1,19 @@
-    from collections import defaultdict
+from collections import defaultdict
 
-    from fastapi import APIRouter, Depends, Query
-    from sqlalchemy.orm import Session
+from fastapi import APIRouter, Depends, Query
+from sqlalchemy.orm import Session
 
-    from app.database import get_db
-    from appgit merge origin/main.dependencies import get_current_user
-    from app.models.user import User
-    from app.models.kudos import Kudos
-    from app.services.kudos_service import get_week_details
+from app.database import get_db
+from app.dependencies import get_current_user
+from app.models.user import User
+from app.models.kudos import Kudos
+from app.services.kudos_service import get_week_details
 
-    router = APIRouter(prefix="/api/leaderboard", tags=["Leaderboard"])
+router = APIRouter(prefix="/api/leaderboard", tags=["Leaderboard"])
 
 
-    @router.get("/")
-    def get_leaderboard(
+@router.get("/")
+def get_leaderboard(
         campus: str = None,
         db: Session = Depends(get_db),
         current_user: User = Depends(get_current_user)
@@ -98,6 +98,3 @@
             "week": week_key,
             "leaderboard": result
         }
-
-    
-

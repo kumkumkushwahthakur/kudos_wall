@@ -1,5 +1,8 @@
+
 from datetime import datetime, timedelta, timezone
+
 from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 
 from app.database import get_db
@@ -7,7 +10,7 @@ from app.dependencies import get_current_user
 from app.models.user import User
 from app.models.kudos import Kudos
 from app.schemas.kudos import KudosCreateSchema
-from app.services.kudos_service import create_kudos
+from app.services.kudos_service import create_kudos, get_week_details
 
 router = APIRouter(prefix="/api/kudos", tags=["Kudos"])
 
@@ -29,6 +32,104 @@ def give_kudos(
     return {
         "message": "Kudos given successfully",
         "kudos_id": kudos.id
+    }
+
+
+@router.get("/home")
+def get_home_dashboard(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    _, _, week_key = get_week_details()
+
+    # Total kudos received by logged-in user
+    received = db.query(Kudos).filter(
+        Kudos.receiver_id == current_user.id,
+        Kudos.is_hidden == False,
+        Kudos.withdrawn_at.is_(None)
+    ).count()
+
+    # Total kudos given by logged-in user
+    given = db.query(Kudos).filter(
+        Kudos.giver_id == current_user.id,
+        Kudos.withdrawn_at.is_(None)
+    ).count()
+
+    # Weekly budget: hidden kudos also count
+    weekly_used = db.query(Kudos).filter(
+        Kudos.giver_id == current_user.id,
+        Kudos.week_key == week_key,
+        Kudos.withdrawn_at.is_(None)
+    ).count()
+
+    weekly_remaining = max(0, 5 - weekly_used)
+
+    # Latest 5 visible kudos from the community
+    recent_items = db.query(Kudos).options(
+        joinedload(Kudos.giver),
+        joinedload(Kudos.receiver),
+        joinedload(Kudos.tags)
+    ).filter(
+        Kudos.is_hidden == False,
+        Kudos.withdrawn_at.is_(None)
+    ).order_by(
+        Kudos.created_at.desc()
+    ).limit(5).all()
+
+    recent_kudos = [
+        {
+            "id": item.id,
+            "giver_name": item.giver.name,
+            "receiver_name": item.receiver.name,
+            "message": item.message,
+            "tags": [tag.name for tag in item.tags],
+            "created_at": item.created_at.isoformat()
+        }
+        for item in recent_items
+    ]
+
+    # Top 5 appreciated members this week
+    top_members = db.query(
+        User.id,
+        User.name,
+        User.campus,
+        func.count(Kudos.id).label("kudos_count")
+    ).join(
+        Kudos,
+        Kudos.receiver_id == User.id
+    ).filter(
+        Kudos.week_key == week_key,
+        Kudos.is_hidden == False,
+        Kudos.withdrawn_at.is_(None),
+        User.is_active == True
+    ).group_by(
+        User.id,
+        User.name,
+        User.campus
+    ).order_by(
+        func.count(Kudos.id).desc(),
+        User.name.asc()
+    ).limit(5).all()
+
+    leaderboard = [
+        {
+            "id": member.id,
+            "name": member.name,
+            "campus": member.campus,
+            "kudos_count": member.kudos_count
+        }
+        for member in top_members
+    ]
+
+    return {
+        "stats": {
+            "received": received,
+            "given": given,
+            "weekly_used": weekly_used,
+            "weekly_remaining": weekly_remaining
+        },
+        "recent_kudos": recent_kudos,
+        "top_members": leaderboard
     }
 
 

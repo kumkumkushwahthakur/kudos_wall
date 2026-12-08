@@ -1,19 +1,122 @@
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* HOME DATABASE DATA */
+
+.recent-kudos-list,
+.top-member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 22px;
 }
 
-html,
-body,
-#root {
-  width: 100%;
-  min-height: 100%;
-  margin: 0;
-  padding: 0;
+.recent-kudos-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eeeaf5;
 }
 
-body {
-  font-family: "Segoe UI", Arial, sans-serif;
+.recent-kudos-item:last-child {
+  border-bottom: none;
+}
+
+.recent-kudos-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #f1ebff;
+  color: #7656ce;
+  font-size: 21px;
+}
+
+.recent-kudos-details,
+.top-member-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.recent-kudos-details h4,
+.top-member-details h4 {
+  font-size: 13px;
+  color: #29233d;
+  margin: 2px 0 6px;
+}
+
+.recent-kudos-details h4 span {
+  font-weight: 400;
+  color: #777187;
+}
+
+.recent-kudos-details p,
+.top-member-details p {
+  font-size: 12px;
+  color: #777187;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.recent-kudos-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.recent-kudos-tags span {
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #f2edff;
+  color: #7253c7;
+  font-size: 10px;
+}
+
+.top-member-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eeeaf5;
+}
+
+.top-member-item:last-child {
+  border-bottom: none;
+}
+
+.top-member-rank {
+  width: 22px;
+  color: #8b7ba9;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.top-member-avatar {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  background: #eee7ff;
+  color: #7656ce;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.top-member-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: #7656ce;
+  white-space: nowrap;
+}
+
+.dashboard-error {
+  color: #c0392b;
+  background: #fff0ef;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 15px 0;
+  font-size: 13px;
 }

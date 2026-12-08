@@ -1,3 +1,4 @@
+
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
@@ -17,7 +18,8 @@ def search_people(
     current_user: User = Depends(get_current_user)
 ):
     query = db.query(User).filter(
-        User.is_active == True
+        User.is_active == True,
+        User.id != current_user.id
     )
 
     if search.strip():
@@ -60,12 +62,12 @@ def get_user_profile(
     received = db.query(Kudos).filter(
         Kudos.receiver_id == user_id,
         Kudos.is_hidden == False,
-        Kudos.withdrawnat.is(None)
+        Kudos.withdrawn_at.is_(None)
     ).count()
 
     given = db.query(Kudos).filter(
         Kudos.giver_id == user_id,
-        Kudos.withdrawnat.is(None)
+        Kudos.withdrawn_at.is_(None)
     ).count()
 
     return {
