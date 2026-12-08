@@ -1,0 +1,9 @@
+
+fastapi
+uvicorn
+sqlalchemy
+psycopg[binary]
+bcrypt
+python-jose[cryptography]
+python-dotenv
+email-validator

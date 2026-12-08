@@ -1,0 +1,239 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.auth-container {
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(120deg, #eee9ff, #f8f7ff, #e9e6ff);
+  overflow: hidden;
+}
+
+.auth-visual {
+  width: 52%;
+  max-width: 680px;
+  height: min(720px, calc(100vh - 40px));
+  flex: 1 1 0;
+  overflow: hidden;
+  border-radius: 22px 0 0 22px;
+}
+
+.auth-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.auth-card {
+  position: relative;
+  z-index: 2;
+  width: 450px;
+  height: min(720px, calc(100vh - 40px));
+  flex: 0 0 450px;
+  margin-left: -28px;
+  padding: 28px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid rgba(235, 230, 250, 0.7);
+  border-radius: 24px;
+  box-shadow: -12px 0 30px rgba(74, 55, 150, 0.07);
+}
+
+.auth-heading {
+  margin-bottom: 20px;
+}
+
+.auth-eyebrow {
+  display: block;
+  color: #7458d5;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+  margin-bottom: 9px;
+}
+
+.auth-heading h1 {
+  color: #282044;
+  font-size: 26px;
+  font-weight: 750;
+  margin-bottom: 7px;
+}
+
+.auth-heading p {
+  color: #858196;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.auth-card form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.auth-card form .form-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.auth-card form .form-group label {
+  display: block;
+  width: 100%;
+  color: #39354e;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.auth-card form .form-group input,
+.auth-card form .form-group select {
+  display: block;
+  width: 100%;
+  height: 40px;
+  padding: 0 13px;
+  border: 1px solid #e2dfed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #252044;
+  font-size: 13px;
+  outline: none;
+}
+
+.auth-card form .form-group input:focus,
+.auth-card form .form-group select:focus {
+  border-color: #7055d9;
+  box-shadow: 0 0 0 3px rgba(112, 85, 217, 0.1);
+}
+
+.auth-card form .form-group input::placeholder {
+  color: #aaa6ba;
+}
+
+.auth-card form .form-group select:invalid {
+  color: #aaa6ba;
+}
+
+.auth-card form button {
+  width: 100%;
+  height: 44px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(100deg, #7950df, #5c43c6);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-card form button:hover {
+  box-shadow: 0 7px 18px rgba(91, 72, 195, 0.2);
+}
+
+.auth-card form button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.auth-message {
+  color: #d04444;
+  font-size: 13px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.auth-footer {
+  margin-top: 17px;
+  text-align: center;
+  color: #77738b;
+  font-size: 13px;
+}
+
+.auth-footer a {
+  color: #684ed0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .auth-container {
+    height: auto;
+    min-height: 100vh;
+    padding: 20px;
+    overflow: auto;
+  }
+
+  .auth-visual {
+    display: none;
+  }
+
+  .auth-card {
+    width: 440px;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    flex: none;
+    margin-left: 0;
+    border-radius: 20px;
+    padding: 30px;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 901px) {
+  .auth-card {
+    padding: 16px 30px;
+  }
+
+  .auth-heading {
+    margin-bottom: 10px;
+  }
+
+  .auth-card form {
+    gap: 6px;
+  }
+
+  .auth-card form .form-group {
+    gap: 3px;
+  }
+
+  .auth-card form .form-group input,
+  .auth-card form .form-group select {
+    height: 35px;
+  }
+
+  .auth-footer {
+    margin-top: 10px;
+  }
+}
