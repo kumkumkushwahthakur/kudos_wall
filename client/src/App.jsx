@@ -18,7 +18,7 @@ import Digests from "./pages/Digests";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 
-import "./app.css";
+import "./App.css";
 
 function App() {
   return (
