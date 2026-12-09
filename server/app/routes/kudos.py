@@ -42,20 +42,17 @@ def get_home_dashboard(
 ):
     _, _, week_key = get_week_details()
 
-    # Total kudos received by logged-in user
     received = db.query(Kudos).filter(
         Kudos.receiver_id == current_user.id,
         Kudos.is_hidden == False,
         Kudos.withdrawn_at.is_(None)
     ).count()
 
-    # Total kudos given by logged-in user
     given = db.query(Kudos).filter(
         Kudos.giver_id == current_user.id,
         Kudos.withdrawn_at.is_(None)
     ).count()
 
-    # Weekly budget: hidden kudos also count
     weekly_used = db.query(Kudos).filter(
         Kudos.giver_id == current_user.id,
         Kudos.week_key == week_key,
@@ -64,7 +61,6 @@ def get_home_dashboard(
 
     weekly_remaining = max(0, 5 - weekly_used)
 
-    # Latest 5 visible kudos from the community
     recent_items = db.query(Kudos).options(
         joinedload(Kudos.giver),
         joinedload(Kudos.receiver),
@@ -88,7 +84,6 @@ def get_home_dashboard(
         for item in recent_items
     ]
 
-    # Top 5 appreciated members this week
     top_members = db.query(
         User.id,
         User.name,
@@ -213,7 +208,6 @@ def withdraw_kudos(
         raise HTTPException(404, "Kudos not found")
 
     created_at = kudos.created_at
-
     if created_at.tzinfo is None:
         created_at = created_at.replace(tzinfo=timezone.utc)
 
