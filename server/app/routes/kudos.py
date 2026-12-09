@@ -1,8 +1,7 @@
-
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import func
+from sqlalchemy import func, or_
 from sqlalchemy.orm import Session, joinedload
 
 from app.database import get_db
@@ -61,21 +60,28 @@ def get_home_dashboard(
 
     weekly_remaining = max(0, 5 - weekly_used)
 
+    # Recent activity: only kudos given or received by current user
     recent_items = db.query(Kudos).options(
         joinedload(Kudos.giver),
         joinedload(Kudos.receiver),
         joinedload(Kudos.tags)
     ).filter(
         Kudos.is_hidden == False,
-        Kudos.withdrawn_at.is_(None)
+        Kudos.withdrawn_at.is_(None),
+        or_(
+            Kudos.giver_id == current_user.id,
+            Kudos.receiver_id == current_user.id
+        )
     ).order_by(
         Kudos.created_at.desc()
-    ).limit(5).all()
+    ).limit(10).all()
 
     recent_kudos = [
         {
             "id": item.id,
+            "giver_id": item.giver_id,
             "giver_name": item.giver.name,
+            "receiver_id": item.receiver_id,
             "receiver_name": item.receiver.name,
             "message": item.message,
             "tags": [tag.name for tag in item.tags],

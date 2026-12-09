@@ -120,3 +120,39 @@
   margin: 15px 0;
   font-size: 13px;
 }
+
+/* Keep top header visible while scrolling */
+.main-area {
+  min-width: 0;
+  min-height: 100vh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+  width: 100%;
+}
+
+.sidebar-menu {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sidebar {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 245px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  flex-shrink: 0;
+}

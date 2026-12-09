@@ -1,8 +1,6 @@
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, UniqueConstraint
 from sqlalchemy.sql import func
-
 from app.database import Base
-
 
 class Reaction(Base):
     __tablename__ = "reactions"

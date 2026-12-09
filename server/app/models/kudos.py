@@ -4,9 +4,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
-
 from app.database import Base
-
 
 kudos_tags = Table(
     "kudos_tags",
@@ -14,7 +12,6 @@ kudos_tags = Table(
     Column("kudos_id", Integer, ForeignKey("kudos.id", ondelete="CASCADE"), primary_key=True),
     Column("tag_id", Integer, ForeignKey("tags.id"), primary_key=True)
 )
-
 
 class Kudos(Base):
     __tablename__ = "kudos"

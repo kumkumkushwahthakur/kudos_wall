@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import "../css/profile.css";
 
 function KudosWall() {
   const [kudos, setKudos] = useState([]);
@@ -12,7 +13,6 @@ function KudosWall() {
 
   const token = localStorage.getItem("token");
 
-  // Login token se current user ki ID nikalna
   function getCurrentUserId() {
     try {
       const payload = JSON.parse(
@@ -27,7 +27,6 @@ function KudosWall() {
 
   const currentUserId = getCurrentUserId();
 
-  // Check karna ki Kudos apna hai aur 10 minutes ke andar hai
   function canWithdraw(item) {
     const isMyKudos =
       String(item.giver_id) === String(currentUserId);
@@ -41,7 +40,6 @@ function KudosWall() {
     return isMyKudos && withinTenMinutes;
   }
 
-  // Withdraw API call
   async function withdrawKudos(kudosId) {
     try {
       const response = await fetch(
@@ -61,7 +59,6 @@ function KudosWall() {
       }
 
       await fetchKudos();
-
     } catch (err) {
       setError(err.message);
     }
@@ -104,7 +101,6 @@ function KudosWall() {
 
       const data = await response.json();
       setKudos(data.kudos || []);
-
     } catch (err) {
       setError(err.message);
     } finally {
@@ -209,7 +205,7 @@ function KudosWall() {
 
       {error && <p className="form-error">{error}</p>}
 
-      <div className="content-card">
+      <section className="content-card wall-container">
         {loading ? (
           <div className="empty-state">
             <h3>Loading kudos...</h3>
@@ -269,7 +265,7 @@ function KudosWall() {
             </p>
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }

@@ -1,5 +1,3 @@
-
-
 from app.models.campus import Campus
 from app.models.user import User
 from app.models.tag import Tag
