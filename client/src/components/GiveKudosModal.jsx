@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 function GiveKudosModal({ onClose, onSubmit }) {
@@ -17,71 +16,120 @@ function GiveKudosModal({ onClose, onSubmit }) {
 
   const token = localStorage.getItem("token");
 
-  useEffect(() => {
-    async function fetchTags() {
-      try {
-        const response = await fetch("http://127.0.0.1:8000/api/tags/", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
 
-        if (!response.ok) {
-          throw new Error("Unable to load recognition tags.");
+  useEffect(() => {
+    const fetchTags = async () => {
+      try {
+        setLoadingTags(true);
+        setError("");
+
+        if (!token) {
+          throw new Error("Please login again.");
         }
 
+        const response = await fetch(
+          "http://127.0.0.1:8000/api/tags/",
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
         const data = await response.json();
-        setAvailableTags(data);
+
+        if (!response.ok) {
+          throw new Error(
+            data.detail || "Unable to load recognition tags."
+          );
+        }
+
+       
+        const tagList = Array.isArray(data)
+          ? data
+          : Array.isArray(data.tags)
+          ? data.tags
+          : [];
+
+        setAvailableTags(tagList);
       } catch (err) {
-        setError(err.message);
+        console.error("Tags error:", err);
+        setError(err.message || "Unable to load tags.");
+        setAvailableTags([]);
       } finally {
         setLoadingTags(false);
       }
-    }
+    };
 
     fetchTags();
   }, [token]);
 
+ 
   useEffect(() => {
     if (!search.trim()) {
       setUsers([]);
+      setLoadingUsers(false);
       return;
     }
 
     const controller = new AbortController();
 
-    async function searchUsers() {
-      setLoadingUsers(true);
-
+    const searchUsers = async () => {
       try {
-        const response = await fetch(
-          `http://127.0.0.1:8000/api/users/search?search=${encodeURIComponent(search.trim())}`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-            signal: controller.signal,
-          }
-        );
+        setLoadingUsers(true);
+        setError("");
 
-        if (!response.ok) {
-          throw new Error("Unable to search members.");
+        if (!token) {
+          throw new Error("Please login again.");
         }
+
+        const url =
+          `http://127.0.0.1:8000/api/users/search?search=` +
+          encodeURIComponent(search.trim());
+
+        const response = await fetch(url, {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          signal: controller.signal,
+        });
 
         const data = await response.json();
-        setUsers(data);
-      } catch (err) {
-        if (err.name !== "AbortError") {
-          setError(err.message);
+
+        if (!response.ok) {
+          throw new Error(
+            data.detail || "Unable to search members."
+          );
         }
+
+      
+        const userList = Array.isArray(data)
+          ? data
+          : Array.isArray(data.users)
+          ? data.users
+          : [];
+
+        setUsers(userList);
+      } catch (err) {
+        if (err.name === "AbortError") {
+          return;
+        }
+
+        console.error("User search error:", err);
+        setError(err.message || "Unable to search members.");
+        setUsers([]);
       } finally {
         if (!controller.signal.aborted) {
           setLoadingUsers(false);
         }
       }
-    }
+    };
 
-    const delay = setTimeout(searchUsers, 250);
+    const delay = setTimeout(searchUsers, 300);
 
     return () => {
       clearTimeout(delay);
@@ -89,11 +137,18 @@ function GiveKudosModal({ onClose, onSubmit }) {
     };
   }, [search, token]);
 
+ 
   function handleTagChange(tag) {
     setError("");
 
-    if (tags.some(item => item.id === tag.id)) {
-      setTags(tags.filter(item => item.id !== tag.id));
+    const alreadySelected = tags.some(
+      (item) => item.id === tag.id
+    );
+
+    if (alreadySelected) {
+      setTags(
+        tags.filter((item) => item.id !== tag.id)
+      );
       return;
     }
 
@@ -105,6 +160,7 @@ function GiveKudosModal({ onClose, onSubmit }) {
     setTags([...tags, tag]);
   }
 
+
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
@@ -114,7 +170,12 @@ function GiveKudosModal({ onClose, onSubmit }) {
       return;
     }
 
-    if (message.trim().length < 10 || message.trim().length > 280) {
+    const trimmedMessage = message.trim();
+
+    if (
+      trimmedMessage.length < 10 ||
+      trimmedMessage.length > 280
+    ) {
       setError("Message must contain 10 to 280 characters.");
       return;
     }
@@ -124,39 +185,63 @@ function GiveKudosModal({ onClose, onSubmit }) {
       return;
     }
 
-    setSubmitting(true);
-
     try {
+      setSubmitting(true);
+
       await onSubmit({
         receiver_id: receiver.id,
-        message: message.trim(),
-        tag_ids: tags.map(tag => tag.id),
+        message: trimmedMessage,
+        tag_ids: tags.map((tag) => tag.id),
       });
     } catch (err) {
-      setError(err.message || "Unable to send kudos.");
+      console.error("Submit kudos error:", err);
+
+      setError(
+        err.message || "Unable to send kudos."
+      );
     } finally {
       setSubmitting(false);
     }
   }
 
+  
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="kudos-modal" onClick={e => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose}>×</button>
+    <div
+      className="modal-overlay"
+      onClick={onClose}
+    >
+      <div
+        className="kudos-modal"
+        onClick={(e) => e.stopPropagation()}
+      >
+     
+        <button
+          type="button"
+          className="modal-close"
+          onClick={onClose}
+        >
+          ×
+        </button>
 
         <div className="modal-icon">♡</div>
 
+    
         <h2>Give Kudos</h2>
+
         <p className="modal-subtitle">
           Celebrate someone's amazing contribution!
         </p>
 
         <form onSubmit={handleSubmit}>
-          <label>Who would you like to appreciate?</label>
+     
+          <label>
+            Who would you like to appreciate?
+          </label>
 
           <input
+            type="text"
             value={receiver ? receiver.name : search}
-            onChange={e => {
+            onChange={(e) => {
               setSearch(e.target.value);
               setReceiver(null);
               setError("");
@@ -168,9 +253,11 @@ function GiveKudosModal({ onClose, onSubmit }) {
           {!receiver && search.trim() !== "" && (
             <div className="receiver-list">
               {loadingUsers ? (
-                <p className="no-results">Searching members...</p>
+                <p className="no-results">
+                  Searching members...
+                </p>
               ) : users.length > 0 ? (
-                users.map(user => (
+                users.map((user) => (
                   <button
                     type="button"
                     key={user.id}
@@ -178,32 +265,49 @@ function GiveKudosModal({ onClose, onSubmit }) {
                       setReceiver(user);
                       setSearch("");
                       setUsers([]);
+                      setError("");
                     }}
                   >
                     <span className="avatar">
-                      {user.name.charAt(0).toUpperCase()}
+                      {user.name
+                        ? user.name
+                            .charAt(0)
+                            .toUpperCase()
+                        : "?"}
                     </span>
 
                     <span className="receiver-info">
-                      <strong>{user.name}</strong>
-                      <small>{user.campus}</small>
+                      <strong>
+                        {user.name}
+                      </strong>
+
+                      <small>
+                        {user.campus || ""}
+                      </small>
                     </span>
                   </button>
                 ))
               ) : (
-                <p className="no-results">No members found.</p>
+                <p className="no-results">
+                  No members found.
+                </p>
               )}
             </div>
           )}
 
+       
           {receiver && (
             <div className="selected-person">
-              <span>Selected: {receiver.name}</span>
+              <span>
+                Selected: {receiver.name}
+              </span>
+
               <button
                 type="button"
                 onClick={() => {
                   setReceiver(null);
                   setSearch("");
+                  setError("");
                 }}
               >
                 Change
@@ -211,11 +315,14 @@ function GiveKudosModal({ onClose, onSubmit }) {
             </div>
           )}
 
-          <label>Recognition message</label>
+       
+          <label>
+            Recognition message
+          </label>
 
           <textarea
             value={message}
-            onChange={e => {
+            onChange={(e) => {
               setMessage(e.target.value);
               setError("");
             }}
@@ -228,41 +335,69 @@ function GiveKudosModal({ onClose, onSubmit }) {
             {message.length}/280 characters
           </small>
 
-          <label>Choose recognition tags</label>
-          <p className="field-hint">Select between 1 and 3 tags.</p>
+       
+          <label>
+            Choose recognition tags
+          </label>
+
+          <p className="field-hint">
+            Select between 1 and 3 tags.
+          </p>
 
           <div className="tag-options">
             {loadingTags ? (
               <p>Loading tags...</p>
             ) : availableTags.length > 0 ? (
-              availableTags.map(tag => (
-                <button
-                  type="button"
-                  key={tag.id}
-                  className={
-                    tags.some(item => item.id === tag.id)
-                      ? "tag-option selected"
-                      : "tag-option"
-                  }
-                  onClick={() => handleTagChange(tag)}
-                >
-                  {tags.some(item => item.id === tag.id) ? "✓ " : "+ "}
-                  {tag.name}
-                </button>
-              ))
+              availableTags.map((tag) => {
+                const selected = tags.some(
+                  (item) => item.id === tag.id
+                );
+
+                return (
+                  <button
+                    type="button"
+                    key={tag.id}
+                    className={
+                      selected
+                        ? "tag-option selected"
+                        : "tag-option"
+                    }
+                    onClick={() =>
+                      handleTagChange(tag)
+                    }
+                  >
+                    {selected ? "✓ " : "+ "}
+                    {tag.name}
+                  </button>
+                );
+              })
             ) : (
-              <p className="no-results">No active tags available.</p>
+              <p className="no-results">
+                No active tags available.
+              </p>
             )}
           </div>
 
-          {error && <p className="form-error">{error}</p>}
+       
+          {error && (
+            <p className="form-error">
+              {error}
+            </p>
+          )}
 
+       
           <button
             className="primary-btn modal-submit"
             type="submit"
-            disabled={submitting || loadingTags}
+            disabled={
+              submitting ||
+              loadingTags ||
+              !token
+            }
           >
-            {submitting ? "Sending..." : "Send Kudos ♡"}
+            {submitting
+              ? "Sending..."
+              : "Send Kudos ♡"}
           </button>
         </form>
       </div>
@@ -271,3 +406,4 @@ function GiveKudosModal({ onClose, onSubmit }) {
 }
 
 export default GiveKudosModal;
+
