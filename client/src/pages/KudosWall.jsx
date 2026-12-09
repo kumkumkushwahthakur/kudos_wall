@@ -12,6 +12,61 @@ function KudosWall() {
 
   const token = localStorage.getItem("token");
 
+  // Login token se current user ki ID nikalna
+  function getCurrentUserId() {
+    try {
+      const payload = JSON.parse(
+        atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))
+      );
+
+      return payload.user_id ?? payload.id ?? payload.sub;
+    } catch {
+      return null;
+    }
+  }
+
+  const currentUserId = getCurrentUserId();
+
+  // Check karna ki Kudos apna hai aur 10 minutes ke andar hai
+  function canWithdraw(item) {
+    const isMyKudos =
+      String(item.giver_id) === String(currentUserId);
+
+    const createdAt = new Date(item.created_at).getTime();
+    const now = Date.now();
+
+    const withinTenMinutes =
+      now - createdAt <= 10 * 60 * 1000;
+
+    return isMyKudos && withinTenMinutes;
+  }
+
+  // Withdraw API call
+  async function withdrawKudos(kudosId) {
+    try {
+      const response = await fetch(
+        `http://127.0.0.1:8000/api/kudos/${kudosId}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.detail || "Unable to withdraw Kudos.");
+      }
+
+      await fetchKudos();
+
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   async function fetchKudos() {
     try {
       setError("");
@@ -23,7 +78,10 @@ function KudosWall() {
       }
 
       if (tag !== "All") {
-        const selectedTag = availableTags.find(item => item.name === tag);
+        const selectedTag = availableTags.find(
+          item => item.name === tag
+        );
+
         if (selectedTag) {
           params.append("tag_id", selectedTag.id);
         }
@@ -46,6 +104,7 @@ function KudosWall() {
 
       const data = await response.json();
       setKudos(data.kudos || []);
+
     } catch (err) {
       setError(err.message);
     } finally {
@@ -56,11 +115,14 @@ function KudosWall() {
   useEffect(() => {
     async function fetchTags() {
       try {
-        const response = await fetch("http://127.0.0.1:8000/api/tags/", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+        const response = await fetch(
+          "http://127.0.0.1:8000/api/tags/",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
 
         if (response.ok) {
           const data = await response.json();
@@ -118,7 +180,10 @@ function KudosWall() {
           onChange={e => setSearch(e.target.value)}
         />
 
-        <select value={campus} onChange={e => setCampus(e.target.value)}>
+        <select
+          value={campus}
+          onChange={e => setCampus(e.target.value)}
+        >
           <option>All Campuses</option>
           <option>Sarjapur</option>
           <option>Pune</option>
@@ -181,6 +246,15 @@ function KudosWall() {
                   <small>
                     {new Date(item.created_at).toLocaleString("en-IN")}
                   </small>
+
+                  {canWithdraw(item) && (
+                    <button
+                      className="withdraw-btn"
+                      onClick={() => withdrawKudos(item.id)}
+                    >
+                      Withdraw
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
