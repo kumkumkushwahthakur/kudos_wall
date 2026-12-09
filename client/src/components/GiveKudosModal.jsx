@@ -1,33 +1,99 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const availableTags = [
-  "Teamwork",
-  "Ownership",
-  "Innovation",
-  "Leadership",
-  "Support",
-  "Excellence",
-  "Creativity",
-  "Problem Solving"
-];
-
-function GiveKudosModal({ onClose, onSubmit, receiverOptions = [] }) {
+function GiveKudosModal({ onClose, onSubmit }) {
   const [search, setSearch] = useState("");
   const [receiver, setReceiver] = useState(null);
-  const [message, setMessage] = useState("");
-  const [tags, setTags] = useState([]);
-  const [error, setError] = useState("");
+  const [users, setUsers] = useState([]);
+  const [loadingUsers, setLoadingUsers] = useState(false);
 
-  const filteredUsers = receiverOptions.filter(user =>
-    user.name.toLowerCase().includes(search.trim().toLowerCase())
-  );
+  const [message, setMessage] = useState("");
+  const [availableTags, setAvailableTags] = useState([]);
+  const [tags, setTags] = useState([]);
+  const [loadingTags, setLoadingTags] = useState(true);
+
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  const token = localStorage.getItem("token");
+
+  useEffect(() => {
+    async function fetchTags() {
+      try {
+        const response = await fetch("http://127.0.0.1:8000/api/tags/", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error("Unable to load recognition tags.");
+        }
+
+        const data = await response.json();
+        setAvailableTags(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoadingTags(false);
+      }
+    }
+
+    fetchTags();
+  }, [token]);
+
+  useEffect(() => {
+    if (!search.trim()) {
+      setUsers([]);
+      return;
+    }
+
+    const controller = new AbortController();
+
+    async function searchUsers() {
+      setLoadingUsers(true);
+
+      try {
+        const response = await fetch(
+          `http://127.0.0.1:8000/api/users/search?search=${encodeURIComponent(search.trim())}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+            signal: controller.signal,
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Unable to search members.");
+        }
+
+        const data = await response.json();
+        setUsers(data);
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          setError(err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoadingUsers(false);
+        }
+      }
+    }
+
+    const delay = setTimeout(searchUsers, 250);
+
+    return () => {
+      clearTimeout(delay);
+      controller.abort();
+    };
+  }, [search, token]);
 
   function handleTagChange(tag) {
     setError("");
 
-    if (tags.includes(tag)) {
-      setTags(tags.filter(item => item !== tag));
+    if (tags.some(item => item.id === tag.id)) {
+      setTags(tags.filter(item => item.id !== tag.id));
       return;
     }
 
@@ -39,8 +105,9 @@ function GiveKudosModal({ onClose, onSubmit, receiverOptions = [] }) {
     setTags([...tags, tag]);
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    setError("");
 
     if (!receiver) {
       setError("Please select a person to appreciate.");
@@ -57,11 +124,19 @@ function GiveKudosModal({ onClose, onSubmit, receiverOptions = [] }) {
       return;
     }
 
-    onSubmit({
-      receiver_id: receiver.id,
-      message: message.trim(),
-      tags
-    });
+    setSubmitting(true);
+
+    try {
+      await onSubmit({
+        receiver_id: receiver.id,
+        message: message.trim(),
+        tag_ids: tags.map(tag => tag.id),
+      });
+    } catch (err) {
+      setError(err.message || "Unable to send kudos.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -87,18 +162,22 @@ function GiveKudosModal({ onClose, onSubmit, receiverOptions = [] }) {
               setError("");
             }}
             placeholder="Search by name..."
+            autoComplete="off"
           />
 
           {!receiver && search.trim() !== "" && (
             <div className="receiver-list">
-              {filteredUsers.length > 0 ? (
-                filteredUsers.map(user => (
+              {loadingUsers ? (
+                <p className="no-results">Searching members...</p>
+              ) : users.length > 0 ? (
+                users.map(user => (
                   <button
                     type="button"
                     key={user.id}
                     onClick={() => {
                       setReceiver(user);
                       setSearch("");
+                      setUsers([]);
                     }}
                   >
                     <span className="avatar">
@@ -112,9 +191,7 @@ function GiveKudosModal({ onClose, onSubmit, receiverOptions = [] }) {
                   </button>
                 ))
               ) : (
-                <p className="no-results">
-                  Member suggestions will appear when connected to the backend.
-                </p>
+                <p className="no-results">No members found.</p>
               )}
             </div>
           )}
@@ -124,7 +201,10 @@ function GiveKudosModal({ onClose, onSubmit, receiverOptions = [] }) {
               <span>Selected: {receiver.name}</span>
               <button
                 type="button"
-                onClick={() => setReceiver(null)}
+                onClick={() => {
+                  setReceiver(null);
+                  setSearch("");
+                }}
               >
                 Change
               </button>
@@ -152,23 +232,37 @@ function GiveKudosModal({ onClose, onSubmit, receiverOptions = [] }) {
           <p className="field-hint">Select between 1 and 3 tags.</p>
 
           <div className="tag-options">
-            {availableTags.map(tag => (
-              <button
-                type="button"
-                key={tag}
-                className={tags.includes(tag) ? "tag-option selected" : "tag-option"}
-                onClick={() => handleTagChange(tag)}
-              >
-                {tags.includes(tag) ? "✓ " : "+ "}
-                {tag}
-              </button>
-            ))}
+            {loadingTags ? (
+              <p>Loading tags...</p>
+            ) : availableTags.length > 0 ? (
+              availableTags.map(tag => (
+                <button
+                  type="button"
+                  key={tag.id}
+                  className={
+                    tags.some(item => item.id === tag.id)
+                      ? "tag-option selected"
+                      : "tag-option"
+                  }
+                  onClick={() => handleTagChange(tag)}
+                >
+                  {tags.some(item => item.id === tag.id) ? "✓ " : "+ "}
+                  {tag.name}
+                </button>
+              ))
+            ) : (
+              <p className="no-results">No active tags available.</p>
+            )}
           </div>
 
           {error && <p className="form-error">{error}</p>}
 
-          <button className="primary-btn modal-submit" type="submit">
-            Send Kudos ♡
+          <button
+            className="primary-btn modal-submit"
+            type="submit"
+            disabled={submitting || loadingTags}
+          >
+            {submitting ? "Sending..." : "Send Kudos ♡"}
           </button>
         </form>
       </div>

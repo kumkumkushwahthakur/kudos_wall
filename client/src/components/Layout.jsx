@@ -18,8 +18,32 @@ function Layout() {
     "/profile": "My Profile"
   };
 
-  function handleKudosSubmit() {
-    setNotification("Form is ready. Backend integration is pending.");
+  async function handleKudosSubmit(kudosData) {
+    const token = localStorage.getItem("token");
+
+    const response = await fetch("http://127.0.0.1:8000/api/kudos/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(kudosData),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || "Unable to send kudos.");
+    }
+
+    setShowModal(false);
+    setNotification("Kudos sent successfully! ♡");
+
+    window.dispatchEvent(new Event("kudos-updated"));
+
+    setTimeout(() => {
+      setNotification("");
+    }, 3500);
   }
 
   return (
@@ -29,8 +53,10 @@ function Layout() {
       <main className="main-area">
         <header className="topbar">
           <div>
-            <small>Workspace / {titles[location.pathname]}</small>
-            <h2>{titles[location.pathname]}</h2>
+            <small>
+              Workspace / {titles[location.pathname] || "Page"}
+            </small>
+            <h2>{titles[location.pathname] || "Page"}</h2>
           </div>
 
           <div className="topbar-actions">
