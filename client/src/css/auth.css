@@ -29,6 +29,20 @@ body {
   background: linear-gradient(120deg, #eee9ff, #f8f7ff, #e9e6ff);
   overflow: hidden;
 }
+.withdraw-btn {
+  margin-top: 18px;
+  margin-bottom: 10px;
+  margin-left: 5px;
+  padding: 8px 16px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
 
 .auth-visual {
   width: 52%;
