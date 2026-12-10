@@ -1,7 +1,6 @@
 from pydantic import BaseModel, EmailStr, Field
 from typing import Literal
 
-
 CampusName = Literal[
     "Sarjapur",
     "Pune",

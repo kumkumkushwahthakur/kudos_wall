@@ -1,0 +1,532 @@
+/* ========================================
+   LEADERBOARD PAGE
+======================================== */
+
+.leaderboard-page {
+  width: 100%;
+}
+
+
+/* ========================================
+   FILTER
+======================================== */
+
+.leaderboard-page .leaderboard-filters {
+  display: flex;
+  align-items: center;
+  margin: 24px 0;
+}
+
+.leaderboard-page .leaderboard-filters select {
+  width: 180px;
+  padding: 11px 14px;
+
+  border: 1px solid #e4e0eb;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #403957;
+
+  font-size: 13px;
+
+  outline: none;
+  cursor: pointer;
+}
+
+.leaderboard-page .leaderboard-filters select:focus {
+  border-color: #7651d6;
+}
+
+
+/* ========================================
+   SUMMARY CARDS
+======================================== */
+
+.leaderboard-page .leaderboard-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+
+  margin-bottom: 22px;
+}
+
+.leaderboard-page .leaderboard-stat-card {
+  min-height: 145px;
+  padding: 22px;
+
+  position: relative;
+
+  transition: transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.leaderboard-page .leaderboard-stat-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 24px rgba(46, 35, 77, 0.08);
+}
+
+.leaderboard-page .leaderboard-stat-card p {
+  margin: 15px 0 7px;
+
+  color: #817a93;
+  font-size: 13px;
+}
+
+.leaderboard-page .leaderboard-stat-card h2 {
+  margin: 0;
+
+  color: #29233d;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.leaderboard-page .leaderboard-stat-card small {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #a19aaa;
+  font-size: 11px;
+}
+
+
+/* ========================================
+   MAIN LEADERBOARD CARD
+======================================== */
+
+.leaderboard-page .leaderboard-card {
+  padding: 22px;
+}
+
+.leaderboard-page .leaderboard-card .section-heading {
+  margin-bottom: 18px;
+}
+
+.leaderboard-page .leaderboard-card .section-heading h3 {
+  margin: 0 0 5px;
+}
+
+.leaderboard-page .leaderboard-card .section-heading p {
+  margin: 0;
+}
+
+
+/* ========================================
+   TABLE WRAPPER
+======================================== */
+
+.leaderboard-page .leaderboard-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+
+/* ========================================
+   TABLE
+======================================== */
+
+.leaderboard-page .leaderboard-table {
+  width: 100%;
+  min-width: 700px;
+
+  overflow: hidden;
+
+  border: 1px solid #ebe7f2;
+  border-radius: 12px;
+
+  background: #ffffff;
+}
+
+
+/* ========================================
+   TABLE HEADER
+======================================== */
+
+.leaderboard-page .leaderboard-table-header {
+  display: grid;
+
+  grid-template-columns:
+    80px
+    2fr
+    1.3fr
+    100px
+    120px;
+
+  align-items: center;
+
+  padding: 14px 20px;
+
+  background: #f8f7fb;
+
+  border-bottom: 1px solid #ebe7f2;
+
+  color: #837c94;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.05em;
+}
+
+
+/* ========================================
+   TABLE ROW
+======================================== */
+
+.leaderboard-page .leaderboard-table-row {
+  display: grid;
+
+  grid-template-columns:
+    80px
+    2fr
+    1.3fr
+    100px
+    120px;
+
+  align-items: center;
+
+  min-height: 72px;
+
+  padding: 12px 20px;
+
+  border-bottom: 1px solid #f0edf5;
+
+  transition: background 0.2s ease;
+}
+
+.leaderboard-page .leaderboard-table-row:last-child {
+  border-bottom: none;
+}
+
+.leaderboard-page .leaderboard-table-row:hover {
+  background: #faf9fd;
+}
+
+
+/* ========================================
+   TOP THREE ROWS
+======================================== */
+
+.leaderboard-page .top-rank-row {
+  background: #fdfcff;
+}
+
+
+/* ========================================
+   RANK
+======================================== */
+
+.leaderboard-page .rank-column {
+  display: flex;
+  align-items: center;
+}
+
+.leaderboard-page .rank-number {
+  display: flex;
+  align-items: center;
+}
+
+.leaderboard-page .medal {
+  font-size: 21px;
+}
+
+.leaderboard-page .normal-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+
+  background: #f1eef7;
+
+  color: #645d73;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* ========================================
+   MEMBER
+======================================== */
+
+.leaderboard-page .member-column {
+  min-width: 0;
+}
+
+.leaderboard-page .member-info {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.leaderboard-page .member-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #eee8ff;
+
+  color: #6945cf;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.leaderboard-page .member-details {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.leaderboard-page .member-details strong {
+  color: #2d2740;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.leaderboard-page .member-details span {
+  color: #a19aaa;
+
+  font-size: 11px;
+}
+
+
+/* ========================================
+   CAMPUS
+======================================== */
+
+.leaderboard-page .campus-column {
+  display: flex;
+  align-items: center;
+}
+
+.leaderboard-page .campus-name {
+  display: inline-block;
+
+  padding: 6px 10px;
+
+  border-radius: 6px;
+
+  background: #f5f3f8;
+
+  color: #686174;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+/* ========================================
+   GIVERS
+======================================== */
+
+.leaderboard-page .givers-column {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.leaderboard-page .giver-count {
+  color: #403957;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.leaderboard-page .giver-label {
+  color: #a09aa9;
+
+  font-size: 10px;
+}
+
+
+/* ========================================
+   SCORE
+======================================== */
+
+.leaderboard-page .score-column {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.leaderboard-page .score-value {
+  display: flex;
+  align-items: baseline;
+
+  gap: 4px;
+}
+
+.leaderboard-page .score-value strong {
+  color: #6742c8;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.leaderboard-page .score-value span {
+  color: #918a9e;
+
+  font-size: 11px;
+}
+
+
+/* ========================================
+   LOADING / ERROR / EMPTY
+======================================== */
+
+.leaderboard-page .leaderboard-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 250px;
+
+  padding: 40px;
+
+  text-align: center;
+}
+
+.leaderboard-page .leaderboard-message h3 {
+  margin: 12px 0 5px;
+
+  color: #302943;
+
+  font-size: 16px;
+}
+
+.leaderboard-page .leaderboard-message p {
+  margin: 0;
+
+  color: #958ea2;
+
+  font-size: 13px;
+}
+
+.leaderboard-page .message-icon {
+  font-size: 32px;
+}
+
+
+/* ========================================
+   LOADING SPINNER
+======================================== */
+
+.leaderboard-page .loading-spinner {
+  width: 30px;
+  height: 30px;
+
+  margin-bottom: 12px;
+
+  border: 3px solid #eee9f6;
+  border-top: 3px solid #7651d6;
+
+  border-radius: 50%;
+
+  animation: leaderboard-spin 0.8s linear infinite;
+}
+
+@keyframes leaderboard-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ========================================
+   RETRY BUTTON
+======================================== */
+
+.leaderboard-page .retry-button {
+  margin-top: 16px;
+
+  padding: 9px 18px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #6742c8;
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.leaderboard-page .retry-button:hover {
+  background: #5735b0;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1000px) {
+  .leaderboard-page .leaderboard-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .leaderboard-page .leaderboard-table {
+    min-width: 650px;
+  }
+
+  .leaderboard-page .leaderboard-table-header,
+  .leaderboard-page .leaderboard-table-row {
+    grid-template-columns:
+      70px
+      2fr
+      1.2fr
+      90px
+      100px;
+  }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+  .leaderboard-page .leaderboard-card {
+    padding: 15px;
+  }
+
+  .leaderboard-page .leaderboard-table {
+    min-width: 620px;
+  }
+
+  .leaderboard-page .leaderboard-table-header,
+  .leaderboard-page .leaderboard-table-row {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+Important

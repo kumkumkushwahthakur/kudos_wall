@@ -1,0 +1,383 @@
+
+/* ===== RECENT ACTIVITY SECTION ===== */
+
+.recent-activity-card {
+  margin-top: 25px;
+  padding: 26px;
+  background: #ffffff;
+  border: 1px solid #eae7f2;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(40, 30, 70, 0.03);
+}
+
+/* Heading */
+
+.recent-activity-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.recent-activity-heading h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #29243b;
+  margin: 0 0 6px;
+}
+
+.recent-activity-heading p {
+  font-size: 13px;
+  color: #9692a2;
+  margin: 0;
+}
+
+.recent-activity-count {
+  padding: 8px 14px;
+  border-radius: 9px;
+  background: #f1edff;
+  color: #7046cf;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Activity Boxes */
+
+.recent-activity-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.recent-activity-item {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+  background: #faf9fd;
+  border: 1px solid #ebe7f5;
+  border-radius: 16px;
+  transition: 0.25s ease;
+}
+
+.recent-activity-item:hover {
+  background: #ffffff;
+  border-color: #cfc0f4;
+  box-shadow: 0 8px 24px rgba(91, 61, 153, 0.09);
+  transform: translateY(-3px);
+}
+
+/* Top Row */
+
+.recent-activity-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.recent-activity-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.recent-activity-top h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #302b40;
+  margin: 0;
+}
+
+/* Icon */
+
+.recent-activity-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 23px;
+}
+
+.recent-activity-icon.received {
+  background: #eee7ff;
+  color: #7951cc;
+}
+
+.recent-activity-icon.given {
+  background: #e5f0ff;
+  color: #4381ce;
+}
+
+/* Badges */
+
+.recent-activity-badge {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.received-badge {
+  background: #eee7ff;
+  color: #7951cc;
+}
+
+.given-badge {
+  background: #e5f0ff;
+  color: #4381ce;
+}
+
+/* Message Box */
+
+.recent-activity-message {
+  padding: 15px;
+  background: #ffffff;
+  border: 1px solid #eeebf5;
+  border-radius: 11px;
+  color: #625d70;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* Tags */
+
+.recent-activity-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.recent-activity-tags span {
+  padding: 7px 11px;
+  background: #f0ebff;
+  border: 1px solid #e4dbfb;
+  border-radius: 8px;
+  color: #7046cf;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Date */
+
+.recent-activity-date {
+  display: block;
+  padding-top: 12px;
+  border-top: 1px solid #ece9f2;
+  color: #9692a2;
+  font-size: 11px;
+}
+
+/* Empty State */
+
+.recent-empty-state {
+  padding: 45px 15px;
+  text-align: center;
+  background: #faf9fd;
+  border: 1px dashed #dcd5eb;
+  border-radius: 15px;
+}
+
+.recent-empty-icon {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #eee7ff;
+  color: #7951cc;
+  font-size: 25px;
+}
+
+.recent-empty-state h3 {
+  margin: 0 0 8px;
+  color: #302b40;
+}
+
+.recent-empty-state p {
+  margin: 0;
+  color: #9692a2;
+  font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .recent-activity-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .recent-activity-card {
+    padding: 17px;
+  }
+
+  .recent-activity-item {
+    padding: 15px;
+  }
+
+  .recent-ivity-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+
+
+.recent-activity-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.recent-activity-item {
+  min-width: 0;
+  height: 100%;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Mobile: one card per row */
+@media (max-width: 700px) {
+  .recent-activity-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+
+/* Kudos Wall - Two Column Card Layout */
+
+.wall-container {
+  margin-top: 22px;
+  padding: 25px;
+}
+
+.wall-kudos-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.wall-kudos-item {
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid #eeebf4;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(40, 30, 70, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wall-kudos-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(40, 30, 70, 0.08);
+}
+
+.wall-kudos-avatar {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eee8ff;
+  color: #7656ce;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.wall-kudos-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.wall-kudos-content h3 {
+  margin: 0;
+  color: #302a45;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.wall-kudos-content h3 span {
+  color: #898397;
+  font-weight: 400;
+}
+
+.wall-kudos-content > p {
+  margin: 0;
+  padding: 15px 17px;
+  border-radius: 9px;
+  background: #f8f6fc;
+  color: #514b64;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.wall-kudos-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  color: #858095;
+  font-size: 11px;
+}
+
+.wall-kudos-content .recent-kudos-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.wall-kudos-content small {
+  padding-top: 12px;
+  border-top: 1px solid #f0edf5;
+  color: #9690a5;
+  font-size: 11px;
+}
+
+.wall-kudos-content .withdraw-btn {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border: 1px solid #eadff5;
+  border-radius: 8px;
+  background: #f8f4ff;
+  color: #7656ce;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.wall-kudos-content .withdraw-btn:hover {
+  background: #eee7ff;
+}
+
+@media (max-width: 700px) {
+  .wall-kudos-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .wall-container {
+    padding: 16px;
+  }
+}

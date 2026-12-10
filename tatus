@@ -1,0 +1,13 @@
+[1mdiff --git a/client/src/App.jsx b/client/src/App.jsx[m
+[1mindex b31fb14..bfae1b3 100644[m
+[1m--- a/client/src/App.jsx[m
+[1m+++ b/client/src/App.jsx[m
+[36m@@ -18,7 +18,7 @@[m [mimport Digests from "./pages/Digests";[m
+ import Login from "./pages/Login";[m
+ import Signup from "./pages/Signup";[m
+ [m
+[31m-import "./app.css";[m
+[32m+[m[32mimport "../src/App.css";[m
+ [m
+ function App() {[m
+   return ([m

@@ -8,7 +8,12 @@ from app.models.kudos import Kudos
 from app.models.reaction import Reaction
 from app.schemas.reaction import ReactionSchema
 
-router = APIRouter(prefix="/api/reactions", tags=["Reactions"])
+
+router = APIRouter(
+    prefix="/api/reactions",
+    tags=["Reactions"]
+)
+
 
 
 @router.post("/{kudos_id}")
@@ -25,10 +30,23 @@ def toggle_reaction(
     ).first()
 
     if not kudos:
+<<<<<<< HEAD
         raise HTTPException(404, "Kudos not found")
 
     if kudos.giver_id == current_user.id:
         raise HTTPException(409, "You cannot react to your own kudos")
+=======
+        raise HTTPException(
+            status_code=404,
+            detail="Kudos not found"
+        )
+
+    if kudos.giver_id == current_user.id:
+        raise HTTPException(
+            status_code=409,
+            detail="You cannot react to your own kudos"
+        )
+>>>>>>> ac738c3e75036b5b9ea56ac94b7f1333e24c3dea
 
     reaction = db.query(Reaction).filter(
         Reaction.kudos_id == kudos_id,
@@ -39,6 +57,30 @@ def toggle_reaction(
         db.delete(reaction)
         db.commit()
         return {"message": "Reaction removed", "reaction": None}
+
+<<<<<<< HEAD
+    if reaction:
+        reaction.reaction_type = data.reaction_type
+    else:
+        reaction = Reaction(
+            kudos_id=kudos_id,
+            user_id=current_user.id,
+            reaction_type=data.reaction_type
+        )
+        db.add(reaction)
+
+    db.commit()
+
+    return {
+        "message": "Reaction saved",
+        "reaction": data.reaction_type
+    }
+=======
+        return {
+            "message": "Reaction removed",
+            "reaction": None
+        }
+>>>>>>> ac738c3e75036b5b9ea56ac94b7f1333e24c3dea
 
     if reaction:
         reaction.reaction_type = data.reaction_type
