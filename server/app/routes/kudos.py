@@ -1,6 +1,7 @@
+
 from datetime import datetime, timedelta, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Body
 from sqlalchemy import func, or_
 from sqlalchemy.orm import Session, joinedload
 
@@ -8,6 +9,7 @@ from app.database import get_db
 from app.dependencies import get_current_user
 from app.models.user import User
 from app.models.kudos import Kudos
+from app.models.report import Report
 from app.schemas.kudos import KudosCreateSchema
 from app.services.kudos_service import create_kudos, get_week_details
 
@@ -60,7 +62,6 @@ def get_home_dashboard(
 
     weekly_remaining = max(0, 5 - weekly_used)
 
-    # Recent activity: only kudos given or received by current user
     recent_items = db.query(Kudos).options(
         joinedload(Kudos.giver),
         joinedload(Kudos.receiver),
@@ -229,3 +230,53 @@ def withdraw_kudos(
     db.commit()
 
     return {"message": "Kudos withdrawn successfully"}
+
+
+@router.post("/{kudos_id}/report", status_code=201)
+def report_kudos(
+    kudos_id: int,
+    reason: str = Body(..., embed=True),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    kudos = db.query(Kudos).filter(
+        Kudos.id == kudos_id
+    ).first()
+
+    if not kudos:
+        raise HTTPException(404, "Kudos not found")
+
+    reason = reason.strip()
+
+    if not reason:
+        raise HTTPException(400, "Report reason is required")
+
+    existing_report = db.query(Report).filter(
+        Report.kudos_id == kudos_id,
+        Report.reporter_id == current_user.id
+    ).first()
+
+    if existing_report:
+        raise HTTPException(
+            409,
+            "You have already reported this Kudos"
+        )
+
+    report = Report(
+        kudos_id=kudos_id,
+        reporter_id=current_user.id,
+        reason=reason
+    )
+
+    try:
+        db.add(report)
+        db.commit()
+        db.refresh(report)
+    except Exception:
+        db.rollback()
+        raise HTTPException(500, "Unable to submit report")
+
+    return {
+        "message": "Report submitted successfully",
+        "report_id": report.id
+    }

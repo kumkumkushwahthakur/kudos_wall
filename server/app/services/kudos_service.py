@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.models.user import User
 from app.models.kudos import Kudos
-from app.models.tag import Tag
+from app.models.tag import Tag  
 from app.models.notification import Notification
 
 INDIA_TZ = ZoneInfo("Asia/Kolkata")
@@ -91,7 +91,7 @@ def create_kudos(
     )
 
     db.add(kudos)
-    db.flush()
+    db.flush()  
 
     notification = Notification(
         user_id=receiver.id,

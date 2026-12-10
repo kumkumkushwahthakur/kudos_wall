@@ -10,6 +10,13 @@ function KudosWall() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // Report states
+  const [reportingKudosId, setReportingKudosId] = useState(null);
+  const [reportReason, setReportReason] = useState("");
+  const [reportLoading, setReportLoading] = useState(false);
+  const [reportMessage, setReportMessage] = useState("");
+  const [reportError, setReportError] = useState("");
+
   const token = localStorage.getItem("token");
 
   function getCurrentUserId() {
@@ -63,6 +70,52 @@ function KudosWall() {
     }
   }
 
+  // Submit Report
+  async function submitReport(kudosId) {
+    try {
+      setReportError("");
+      setReportMessage("");
+
+      const reason = reportReason.trim();
+
+      if (!reason) {
+        setReportError("Please enter a reason for reporting.");
+        return;
+      }
+
+      setReportLoading(true);
+
+      const response = await fetch(
+        `http://127.0.0.1:8000/api/kudos/${kudosId}/report`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            reason: reason,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.detail || "Unable to submit report.");
+      }
+
+      setReportMessage("Report submitted successfully!");
+      setReportReason("");
+      setReportingKudosId(null);
+
+    } catch (err) {
+      setReportError(err.message);
+    } finally {
+      setReportLoading(false);
+    }
+  }
+
   async function fetchKudos() {
     try {
       setError("");
@@ -100,6 +153,7 @@ function KudosWall() {
 
       const data = await response.json();
       setKudos(data.kudos || []);
+
     } catch (err) {
       setError(err.message);
     } finally {
@@ -204,6 +258,14 @@ function KudosWall() {
 
       {error && <p className="form-error">{error}</p>}
 
+      {reportMessage && (
+        <p className="form-success">{reportMessage}</p>
+      )}
+
+      {reportError && (
+        <p className="form-error">{reportError}</p>
+      )}
+
       <section className="content-card wall-container">
         {loading ? (
           <div className="empty-state">
@@ -242,13 +304,63 @@ function KudosWall() {
                     {new Date(item.created_at).toLocaleString("en-IN")}
                   </small>
 
-                  {canWithdraw(item) && (
+                  <div className="kudos-actions">
+                    {canWithdraw(item) && (
+                      <button
+                        className="withdraw-btn"
+                        onClick={() => withdrawKudos(item.id)}
+                      >
+                        Withdraw
+                      </button>
+                    )}
+
                     <button
-                      className="withdraw-btn"
-                      onClick={() => withdrawKudos(item.id)}
+                      className="report-btn"
+                      onClick={() => {
+                        setReportingKudosId(
+                          reportingKudosId === item.id ? null : item.id
+                        );
+                        setReportReason("");
+                        setReportError("");
+                        setReportMessage("");
+                      }}
                     >
-                      Withdraw
+                      Report
                     </button>
+                  </div>
+
+                  {reportingKudosId === item.id && (
+                    <div className="report-form">
+                      <h4>Report this Kudos</h4>
+
+                      <textarea
+                        placeholder="Enter the reason for reporting..."
+                        value={reportReason}
+                        maxLength={500}
+                        onChange={e => setReportReason(e.target.value)}
+                      />
+
+                      <div>
+                        <button
+                          className="report-submit-btn"
+                          onClick={() => submitReport(item.id)}
+                          disabled={reportLoading}
+                        >
+                          {reportLoading ? "Submitting..." : "Submit Report"}
+                        </button>
+
+                        <button
+                          className="report-cancel-btn"
+                          onClick={() => {
+                            setReportingKudosId(null);
+                            setReportReason("");
+                            setReportError("");
+                          }}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
                   )}
                 </div>
               </div>
