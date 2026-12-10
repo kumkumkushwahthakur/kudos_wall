@@ -1446,3 +1446,104 @@ a {
   margin: 15px 0;
   font-size: 13px;
 }
+
+/* Kudos Actions */
+.kudos-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+/* Report Button */
+.report-btn {
+  background: #fff1f2;
+  color: #e11d48;
+  border: 1px solid #fecdd3;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.report-btn:hover {
+  background: #e11d48;
+  color: white;
+}
+
+/* Report Form */
+.report-form {
+  margin-top: 15px;
+  padding: 16px;
+  background: #fff7f7;
+  border: 1px solid #fecdd3;
+  border-radius: 10px;
+}
+
+.report-form h4 {
+  margin: 0 0 12px;
+  color: #881337;
+}
+
+.report-form textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  border: 1px solid #fda4af;
+  border-radius: 8px;
+  resize: vertical;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.report-form textarea:focus {
+  border-color: #e11d48;
+}
+
+/* Submit Report */
+.report-submit-btn {
+  margin-top: 12px;
+  background: #e11d48;
+  color: white;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.report-submit-btn:hover {
+  background: #be123c;
+}
+
+.report-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Cancel Button */
+.report-cancel-btn {
+  margin: 12px 0 0 8px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  padding: 9px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.report-cancel-btn:hover {
+  background: #e2e8f0;
+}
+
+/* Success Message */
+.form-success {
+  color: #15803d;
+  background: #f0fdf4;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 10px 0;
+}
