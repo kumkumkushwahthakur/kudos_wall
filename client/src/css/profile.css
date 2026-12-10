@@ -381,3 +381,67 @@
     padding: 16px;
   }
 }
+
+
+/* Recent Activity - Better spacing */
+
+.recent-activity-list {
+  gap: 16px;
+}
+
+.recent-activity-item {
+  padding: 18px;
+  gap: 12px;
+  border-radius: 13px;
+}
+
+.recent-activity-content {
+  gap: 10px;
+}
+
+.recent-activity-top {
+  margin-bottom: 2px;
+}
+
+.recent-activity-message {
+  padding: 12px 15px;
+  line-height: 1.5;
+}
+
+.recent-activity-tags {
+  margin-top: 4px;
+  gap: 8px;
+}
+
+.recent-activity-date {
+  margin-top: 4px;
+  padding-top: 10px;
+}
+
+
+/* Proper spacing inside Kudos card */
+
+.wall-kudos-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Thank you message box */
+.wall-kudos-content > p {
+  margin: 0 0 6px !important;
+}
+
+/* Excellence tag box */
+.wall-kudos-content .recent-kudos-tags {
+  margin-top: 8px !important;
+  margin-bottom: 6px !important;
+}
+
+/* Date section */
+.wall-kudos-content > small {
+  margin-top: 6px !important;
+  padding-top: 14px !important;
+  display: block;
+  border-top: 1px solid #eeeaf5;
+}
