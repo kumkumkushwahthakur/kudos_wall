@@ -15,8 +15,14 @@ function Layout() {
     "/kudos": "Kudos Wall",
     "/leaderboard": "Leaderboard",
     "/people": "People",
-    "/profile": "My Profile"
+    "/profile": "My Profile",
+    "/reports": "Reports",
+    "/manage-campuses": "Manage Campuses",
+    "/manage-roles": "Manage Roles",
+    "/digests": "Digests",
   };
+
+  const currentTitle = titles[location.pathname] || "Dashboard";
 
   async function handleKudosSubmit(kudosData) {
     const token = localStorage.getItem("token");
@@ -52,31 +58,51 @@ function Layout() {
 
       <main className="main-area">
         <header className="topbar">
-          <div>
-            <small>
-              Workspace / {titles[location.pathname] || "Page"}
-            </small>
-            <h2>{titles[location.pathname] || "Page"}</h2>
+          <div className="topbar-heading">
+            <div className="breadcrumb">
+              <span>Workspace</span>
+              <span className="breadcrumb-separator">/</span>
+              <span className="breadcrumb-current">{currentTitle}</span>
+            </div>
+
+            <h2>{currentTitle}</h2>
           </div>
 
           <div className="topbar-actions">
-            <button className="notification-btn" aria-label="Notifications">
+            <button
+              type="button"
+              className="notification-btn"
+              aria-label="Notifications"
+              title="Notifications"
+            >
               ♧
             </button>
 
             <button
-              className="primary-btn"
+              type="button"
+              className="primary-btn give-kudos-btn"
               onClick={() => setShowModal(true)}
             >
-              + Give Kudos
+              <span className="give-kudos-icon">＋</span>
+              Give Kudos
             </button>
           </div>
         </header>
 
         {notification && (
-          <div className="toast">
-            {notification}
-            <button onClick={() => setNotification("")}>×</button>
+          <div className="toast" role="status">
+            <span className="toast-message">
+              <span className="toast-success-icon">✓</span>
+              {notification}
+            </span>
+
+            <button
+              type="button"
+              aria-label="Dismiss notification"
+              onClick={() => setNotification("")}
+            >
+              ×
+            </button>
           </div>
         )}
 

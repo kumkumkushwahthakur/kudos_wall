@@ -32,7 +32,6 @@ function Sidebar() {
 
         const data = await response.json();
         setUser(data);
-
       } catch (error) {
         console.error("Sidebar user error:", error);
       }
@@ -57,31 +56,46 @@ function Sidebar() {
   const initial =
     user?.name?.trim()?.charAt(0).toUpperCase() || "U";
 
+  const displayRole = role
+    ? role.replaceAll("_", " ")
+    : "Member";
+
+  function renderLink(item) {
+    return (
+      <NavLink
+        key={item.path}
+        to={item.path}
+        end
+        className={({ isActive }) =>
+          isActive ? "sidebar-link active" : "sidebar-link"
+        }
+      >
+        <span className="sidebar-link-icon">{item.icon}</span>
+        <span className="sidebar-link-label">{item.label}</span>
+        <span className="sidebar-active-indicator" />
+      </NavLink>
+    );
+  }
+
   return (
     <aside className="sidebar">
+      {/* Brand */}
       <div className="sidebar-logo">
         <div className="logo-icon">K</div>
-        <div>
+
+        <div className="sidebar-brand-text">
           <h2>Kudos Wall</h2>
           <p>Celebrate every contribution</p>
         </div>
       </div>
 
-      <div className="sidebar-menu">
-        <p className="menu-heading">MENU</p>
+      {/* Navigation */}
+      <nav className="sidebar-menu">
+        <p className="menu-heading">MAIN MENU</p>
 
-        {commonLinks.map((item) => (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            className={({ isActive }) =>
-              isActive ? "sidebar-link active" : "sidebar-link"
-            }
-          >
-            <span>{item.icon}</span>
-            {item.label}
-          </NavLink>
-        ))}
+        <div className="sidebar-nav-group">
+          {commonLinks.map(renderLink)}
+        </div>
 
         {(role === "campus_admin" || role === "org_admin") && (
           <>
@@ -89,15 +103,13 @@ function Sidebar() {
               CAMPUS ADMINISTRATION
             </p>
 
-            <NavLink
-              to="/reports"
-              className={({ isActive }) =>
-                isActive ? "sidebar-link active" : "sidebar-link"
-              }
-            >
-              <span>⚑</span>
-              Reports
-            </NavLink>
+            <div className="sidebar-nav-group">
+              {renderLink({
+                path: "/reports",
+                label: "Reports",
+                icon: "⚑",
+              })}
+            </div>
           </>
         )}
 
@@ -107,51 +119,51 @@ function Sidebar() {
               ORGANISATION
             </p>
 
-            <NavLink
-              to="/manage-campuses"
-              className={({ isActive }) =>
-                isActive ? "sidebar-link active" : "sidebar-link"
-              }
-            >
-              <span>⌂</span>
-              Manage Campuses
-            </NavLink>
+            <div className="sidebar-nav-group">
+              {renderLink({
+                path: "/manage-campuses",
+                label: "Manage Campuses",
+                icon: "⌂",
+              })}
 
-            <NavLink
-              to="/manage-roles"
-              className={({ isActive }) =>
-                isActive ? "sidebar-link active" : "sidebar-link"
-              }
-            >
-              <span>♙</span>
-              Manage Roles
-            </NavLink>
+              {renderLink({
+                path: "/manage-roles",
+                label: "Manage Roles",
+                icon: "♙",
+              })}
 
-            <NavLink
-              to="/digests"
-              className={({ isActive }) =>
-                isActive ? "sidebar-link active" : "sidebar-link"
-              }
-            >
-              <span>▤</span>
-              Weekly Digests
-            </NavLink>
+              {renderLink({
+                path: "/digests",
+                label: "Weekly Digests",
+                icon: "▤",
+              })}
+            </div>
           </>
         )}
-      </div>
+      </nav>
 
+      {/* User Account */}
       <div className="sidebar-bottom">
+        <div className="sidebar-account-label">YOUR ACCOUNT</div>
+
         <div className="sidebar-user">
           <div className="user-avatar">{initial}</div>
 
-          <div>
+          <div className="sidebar-user-info">
             <h4>{user?.name || "Loading..."}</h4>
-            <p>{user?.campus || "Campus not set"}</p>
+            <p>{user?.campus || displayRole}</p>
           </div>
+
+          <span className="user-status-dot" />
         </div>
 
-        <button className="logout-btn" onClick={handleLogout}>
-          ↪ Logout
+        <button
+          type="button"
+          className="logout-btn"
+          onClick={handleLogout}
+        >
+          <span className="logout-icon">↪</span>
+          <span>Logout</span>
         </button>
       </div>
     </aside>
@@ -159,3 +171,4 @@ function Sidebar() {
 }
 
 export default Sidebar;
+

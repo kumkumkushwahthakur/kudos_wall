@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from "react";
+import "./home.css";
 
 function Home() {
   const [dashboard, setDashboard] = useState(null);
@@ -53,158 +53,500 @@ function Home() {
   const topMembers = dashboard?.top_members || [];
 
   return (
-    <div>
-      <section className="welcome-section">
+    <div className="home-page">
+
+      {/* ========================================
+          PAGE HEADER
+      ======================================== */}
+
+      <div className="home-page-header">
         <div>
-          <p className="eyebrow">YOUR COMMUNITY, YOUR APPRECIATION</p>
-          <h1>Welcome back! <span>👋</span></h1>
+          <h1>Good to see you again 👋</h1>
+
           <p>
-            Every appreciation makes our community stronger.
-            Take a moment to celebrate someone today.
+            Keep the appreciation going and make someone's day.
           </p>
         </div>
-
-        <div className="welcome-art">✦</div>
-      </section>
-
-      <div className="stats-grid">
-        <div className="stat-card">
-          <span className="stat-icon purple">♡</span>
-          <p>Kudos Received</p>
-          <h2>{loading ? "..." : stats?.received ?? 0}</h2>
-          <small>Your appreciation moments</small>
-        </div>
-
-        <div className="stat-card">
-          <span className="stat-icon blue">↑</span>
-          <p>Kudos Given</p>
-          <h2>{loading ? "..." : stats?.given ?? 0}</h2>
-          <small>People you appreciated</small>
-        </div>
-
-        <div className="stat-card">
-          <span className="stat-icon orange">✦</span>
-          <p>Weekly Budget</p>
-          <h2>
-            {loading ? "..." : `${stats?.weekly_used ?? 0} / 5`}
-          </h2>
-          <small>
-            {loading
-              ? "Loading weekly budget..."
-              : `${stats?.weekly_remaining ?? 5} kudos available this week`}
-          </small>
-        </div>
       </div>
 
-      {error && <p className="dashboard-error">{error}</p>}
 
-      <div className="home-grid">
-        <section className="content-card">
-          <div className="section-heading">
-            <div>
-              <h3>Recent Kudos</h3>
-              <p>Latest appreciation from your community</p>
-            </div>
+      {/* ========================================
+          HERO
+      ======================================== */}
 
-            <a href="/kudos">View all →</a>
+      <section className="home-hero">
+
+        <div className="home-hero-content">
+
+          <div className="home-hero-label">
+            <span>✦</span>
+            COMMUNITY APPRECIATION
           </div>
 
-          {loading ? (
-            <div className="empty-state compact-empty">
-              <p>Loading recent kudos...</p>
+          <h2>
+            Celebrate the people
+            <br />
+            who make a difference.
+          </h2>
+
+          <p>
+            A little appreciation goes a long way.
+            Recognize someone's effort and spread positivity
+            across your community.
+          </p>
+
+          <a href="/kudos" className="home-hero-button">
+            Appreciate someone
+            <span>→</span>
+          </a>
+
+        </div>
+
+        <div className="home-hero-decoration">
+          <div className="hero-circle hero-circle-one"></div>
+          <div className="hero-circle hero-circle-two"></div>
+
+          <div className="hero-star">
+            ✦
+          </div>
+
+          <div className="hero-heart">
+            ♡
+          </div>
+        </div>
+
+      </section>
+
+
+      {/* ========================================
+          ERROR
+      ======================================== */}
+
+      {error && (
+        <div className="home-error">
+          <span>!</span>
+          {error}
+        </div>
+      )}
+
+
+      {/* ========================================
+          STATS
+      ======================================== */}
+
+      <section className="home-stats">
+
+        {/* RECEIVED */}
+
+        <div className="home-stat-card">
+
+          <div className="home-stat-top">
+
+            <div className="home-stat-icon received">
+              ♡
             </div>
+
+            <span className="home-stat-label">
+              RECEIVED
+            </span>
+
+          </div>
+
+          <h3>
+            {loading
+              ? "..."
+              : stats?.received ?? 0}
+          </h3>
+
+          <p>
+            Kudos received
+          </p>
+
+        </div>
+
+
+        {/* GIVEN */}
+
+        <div className="home-stat-card">
+
+          <div className="home-stat-top">
+
+            <div className="home-stat-icon given">
+              ↑
+            </div>
+
+            <span className="home-stat-label">
+              GIVEN
+            </span>
+
+          </div>
+
+          <h3>
+            {loading
+              ? "..."
+              : stats?.given ?? 0}
+          </h3>
+
+          <p>
+            People appreciated
+          </p>
+
+        </div>
+
+
+        {/* WEEKLY BUDGET */}
+
+        <div className="home-stat-card">
+
+          <div className="home-stat-top">
+
+            <div className="home-stat-icon budget">
+              ✦
+            </div>
+
+            <span className="home-stat-label">
+              THIS WEEK
+            </span>
+
+          </div>
+
+          <h3>
+            {loading
+              ? "..."
+              : `${stats?.weekly_used ?? 0} / 5`}
+          </h3>
+
+          <p>
+            Kudos available:{" "}
+            {loading
+              ? "..."
+              : stats?.weekly_remaining ?? 5}
+          </p>
+
+          <div className="home-progress">
+
+            <div
+              className="home-progress-bar"
+              style={{
+                width: `${
+                  loading
+                    ? 0
+                    : Math.min(
+                        ((stats?.weekly_used ?? 0) / 5) * 100,
+                        100
+                      )
+                }%`,
+              }}
+            ></div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* ========================================
+          MAIN CONTENT
+      ======================================== */}
+
+      <section className="home-main-grid">
+
+
+        {/* ========================================
+            RECENT KUDOS
+        ======================================== */}
+
+        <div className="home-card recent-card">
+
+          <div className="home-card-header">
+
+            <div>
+
+              <span className="home-section-label">
+                ACTIVITY
+              </span>
+
+              <h2>
+                Recent Kudos
+              </h2>
+
+              <p>
+                Latest appreciation from your community
+              </p>
+
+            </div>
+
+            <a href="/kudos">
+              View all →
+            </a>
+
+          </div>
+
+
+          {loading ? (
+
+            <div className="home-loading">
+
+              <div className="home-loader"></div>
+
+              <p>
+                Loading recent kudos...
+              </p>
+
+            </div>
+
           ) : recentKudos.length > 0 ? (
-            <div className="recent-kudos-list">
-              {recentKudos.map(item => (
-                <div className="recent-kudos-item" key={item.id}>
-                  <div className="recent-kudos-icon">♡</div>
 
-                  <div className="recent-kudos-details">
-                    <h4>
-                      {item.giver_name}
-                      <span> appreciated </span>
-                      {item.receiver_name}
-                    </h4>
+            <div className="home-kudos-list">
 
-                    <p>{item.message}</p>
+              {recentKudos.map((item) => (
+
+                <div
+                  className="home-kudos-item"
+                  key={item.id}
+                >
+
+                  <div className="home-kudos-avatar">
+                    {item.receiver_name
+                      ?.charAt(0)
+                      .toUpperCase()}
+                  </div>
+
+
+                  <div className="home-kudos-body">
+
+                    <div className="home-kudos-title">
+
+                      <strong>
+                        {item.giver_name}
+                      </strong>
+
+                      <span>
+                        appreciated
+                      </span>
+
+                      <strong>
+                        {item.receiver_name}
+                      </strong>
+
+                    </div>
+
+
+                    <p>
+                      {item.message}
+                    </p>
+
 
                     {item.tags?.length > 0 && (
-                      <div className="recent-kudos-tags">
+
+                      <div className="home-tags">
+
                         {item.tags.map((tag, index) => (
-                          <span key={index}>{tag}</span>
+                          <span key={index}>
+                            {tag}
+                          </span>
                         ))}
+
                       </div>
+
                     )}
+
                   </div>
+
+
+                  <div className="home-kudos-heart">
+                    ♡
+                  </div>
+
                 </div>
+
               ))}
+
             </div>
+
           ) : (
-            <div className="empty-state compact-empty">
-              <div className="empty-icon">♡</div>
-              <h3>No kudos to show yet</h3>
+
+            <div className="home-empty">
+
+              <div className="home-empty-icon">
+                ♡
+              </div>
+
+              <h3>
+                No kudos yet
+              </h3>
+
               <p>
-                Appreciation shared by your community will appear here.
+                Appreciation from your community
+                will appear here.
               </p>
+
             </div>
+
           )}
-        </section>
 
-        <section className="content-card">
-          <div className="section-heading">
-            <div>
-              <h3>Top Appreciated</h3>
-              <p>This week's leaderboard</p>
-            </div>
-
-            <a href="/leaderboard">View all →</a>
-          </div>
-
-          {loading ? (
-            <div className="empty-state compact-empty">
-              <p>Loading leaderboard...</p>
-            </div>
-          ) : topMembers.length > 0 ? (
-            <div className="top-member-list">
-              {topMembers.map((member, index) => (
-                <div className="top-member-item" key={member.id}>
-                  <span className="top-member-rank">
-                    {index + 1}
-                  </span>
-
-                  <div className="top-member-avatar">
-                    {member.name.charAt(0).toUpperCase()}
-                  </div>
-
-                  <div className="top-member-details">
-                    <h4>{member.name}</h4>
-                    <p>{member.campus}</p>
-                  </div>
-
-                  <span className="top-member-count">
-                    ♡ {member.kudos_count}
-                  </span>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="empty-state compact-empty">
-              <div className="empty-icon">♛</div>
-              <h3>Leaderboard is waiting</h3>
-              <p>Member rankings will appear here.</p>
-            </div>
-          )}
-        </section>
-      </div>
-
-      <section className="bottom-banner">
-        <div>
-          <h3>Know someone doing amazing work?</h3>
-          <p>Take a moment to appreciate their contribution.</p>
         </div>
 
-        <a href="/kudos">Explore Kudos Wall →</a>
+
+        {/* ========================================
+            TOP APPRECIATED
+        ======================================== */}
+
+        <div className="home-card leaderboard-card">
+
+          <div className="home-card-header">
+
+            <div>
+
+              <span className="home-section-label">
+                COMMUNITY
+              </span>
+
+              <h2>
+                Top Appreciated
+              </h2>
+
+              <p>
+                This week's leading members
+              </p>
+
+            </div>
+
+            <a href="/leaderboard">
+              View all →
+            </a>
+
+          </div>
+
+
+          {loading ? (
+
+            <div className="home-loading">
+
+              <div className="home-loader"></div>
+
+              <p>
+                Loading leaderboard...
+              </p>
+
+            </div>
+
+          ) : topMembers.length > 0 ? (
+
+            <div className="home-members">
+
+              {topMembers.map((member, index) => (
+
+                <div
+                  className="home-member"
+                  key={member.id}
+                >
+
+                  <div
+                    className={`home-rank rank-${index + 1}`}
+                  >
+                    {index + 1}
+                  </div>
+
+
+                  <div className="home-member-avatar">
+
+                    {member.name
+                      ?.charAt(0)
+                      .toUpperCase()}
+
+                  </div>
+
+
+                  <div className="home-member-info">
+
+                    <h3>
+                      {member.name}
+                    </h3>
+
+                    <p>
+                      {member.campus}
+                    </p>
+
+                  </div>
+
+
+                  <div className="home-member-score">
+
+                    <span>
+                      ♡
+                    </span>
+
+                    {member.kudos_count}
+
+                  </div>
+
+                </div>
+
+              ))}
+
+            </div>
+
+          ) : (
+
+            <div className="home-empty">
+
+              <div className="home-empty-icon">
+                ♛
+              </div>
+
+              <h3>
+                Leaderboard is waiting
+              </h3>
+
+              <p>
+                Member rankings will appear here.
+              </p>
+
+            </div>
+
+          )}
+
+        </div>
+
       </section>
+
+
+      {/* ========================================
+          BOTTOM CTA
+      ======================================== */}
+
+      <section className="home-cta">
+
+        <div className="home-cta-icon">
+          ✦
+        </div>
+
+        <div className="home-cta-content">
+
+          <h2>
+            Someone deserves a little appreciation?
+          </h2>
+
+          <p>
+            Take a moment to recognize their contribution.
+          </p>
+
+        </div>
+
+        <a href="/kudos">
+
+          Give Kudos
+
+          <span>
+            →
+          </span>
+
+        </a>
+
+      </section>
+
     </div>
   );
 }

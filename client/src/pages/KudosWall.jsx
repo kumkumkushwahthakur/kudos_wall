@@ -1,6 +1,5 @@
-
 import { useEffect, useState } from "react";
-import "../css/profile.css";
+import "./kudosWall.css";
 
 function KudosWall() {
   const [kudos, setKudos] = useState([]);
@@ -159,113 +158,294 @@ function KudosWall() {
   });
 
   return (
-    <div>
-      <div className="page-intro">
-        <h1>Kudos Wall</h1>
-        <p>
-          A space to celebrate the amazing people and contributions
-          across our community.
-        </p>
+    <div className="kudos-page">
+
+      {/* PAGE HEADER */}
+      <div className="kudos-page-header">
+        <div>
+          <h1>Kudos Wall</h1>
+          <p>
+            A space to celebrate the amazing people and contributions
+            across our community.
+          </p>
+        </div>
       </div>
 
-      <div className="wall-toolbar">
-        <input
-          type="text"
-          placeholder="Search kudos or people..."
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-        />
-
-        <select
-          value={campus}
-          onChange={e => setCampus(e.target.value)}
-        >
-          <option>All Campuses</option>
-          <option>Sarjapur</option>
-          <option>Pune</option>
-          <option>Dantewada</option>
-          <option>Jashpur</option>
-          <option>Raipur</option>
-          <option>Kishanganj</option>
-          <option>Himachal Pradesh</option>
-        </select>
-      </div>
-
-      <div className="filter-row">
-        {["All", ...availableTags.map(item => item.name)].map(item => (
-          <button
-            key={item}
-            className={tag === item ? "filter-chip active" : "filter-chip"}
-            onClick={() => setTag(item)}
-          >
-            {item}
-          </button>
-        ))}
-      </div>
-
-      {error && <p className="form-error">{error}</p>}
-
-      <section className="content-card wall-container">
-        {loading ? (
-          <div className="empty-state">
-            <h3>Loading kudos...</h3>
+      {/* HERO */}
+      <section className="kudos-hero">
+        <div className="kudos-hero-content">
+          <div className="kudos-hero-label">
+            <span>✦</span>
+            COMMUNITY APPRECIATION
           </div>
+
+          <h2>
+            Celebrate the people
+            <br />
+            who make a difference.
+          </h2>
+
+          <p>
+            Explore appreciation shared across the community.
+            Search, filter and discover the moments that matter.
+          </p>
+        </div>
+
+        <div className="kudos-hero-decoration">
+          <div className="kudos-circle-one"></div>
+          <div className="kudos-circle-two"></div>
+          <div className="kudos-star">✦</div>
+          <div className="kudos-heart">♡</div>
+        </div>
+      </section>
+
+      {/* ERROR */}
+      {error && (
+        <div className="kudos-error">
+          <span>!</span>
+          {error}
+        </div>
+      )}
+
+      {/* FILTER CARD */}
+      <section className="kudos-filter-card">
+
+        <div className="kudos-filter-header">
+          <div>
+            <span className="kudos-section-label">
+              EXPLORE
+            </span>
+
+            <h2>Find Appreciation</h2>
+
+            <p>
+              Search and filter kudos from your community.
+            </p>
+          </div>
+        </div>
+
+        <div className="kudos-filter-body">
+
+          <div className="kudos-search-box">
+            <span>⌕</span>
+
+            <input
+              type="text"
+              placeholder="Search kudos or people..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+            />
+          </div>
+
+          <div className="kudos-select-box">
+            <select
+              value={campus}
+              onChange={e => setCampus(e.target.value)}
+            >
+              <option>All Campuses</option>
+              <option>Sarjapur</option>
+              <option>Pune</option>
+              <option>Dantewada</option>
+              <option>Jashpur</option>
+              <option>Raipur</option>
+              <option>Kishanganj</option>
+              <option>Himachal Pradesh</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div className="kudos-tags-section">
+
+          <span className="kudos-filter-label">
+            FILTER BY TAG
+          </span>
+
+          <div className="kudos-tag-list">
+
+            {["All", ...availableTags.map(item => item.name)].map(
+              item => (
+                <button
+                  key={item}
+                  className={
+                    tag === item
+                      ? "kudos-tag active"
+                      : "kudos-tag"
+                  }
+                  onClick={() => setTag(item)}
+                >
+                  {item}
+                </button>
+              )
+            )}
+
+          </div>
+        </div>
+
+      </section>
+
+      {/* WALL */}
+      <section className="kudos-wall-card">
+
+        <div className="kudos-card-header">
+          <div>
+            <span className="kudos-section-label">
+              COMMUNITY
+            </span>
+
+            <h2>Recent Appreciation</h2>
+
+            <p>
+              The latest kudos shared by community members.
+            </p>
+          </div>
+
+          <div className="kudos-count">
+            {filteredKudos.length} kudos
+          </div>
+        </div>
+
+        {loading ? (
+
+          <div className="kudos-loading">
+            <div className="kudos-loader"></div>
+
+            <p>Loading kudos...</p>
+          </div>
+
         ) : filteredKudos.length > 0 ? (
-          <div className="wall-kudos-list">
+
+          <div className="kudos-list">
+
             {filteredKudos.map(item => (
-              <div className="wall-kudos-item" key={item.id}>
-                <div className="wall-kudos-avatar">
+
+              <div
+                className="kudos-item"
+                key={item.id}
+              >
+
+                <div className="kudos-avatar">
                   {item.giver_name.charAt(0).toUpperCase()}
                 </div>
 
-                <div className="wall-kudos-content">
-                  <h3>
-                    {item.giver_name}
-                    <span> appreciated </span>
-                    {item.receiver_name}
-                  </h3>
+                <div className="kudos-item-body">
 
-                  <p>{item.message}</p>
+                  <div className="kudos-title">
+                    <strong>{item.giver_name}</strong>
 
-                  <div className="wall-kudos-meta">
-                    <span>{item.giver_campus}</span>
-                    <span>→</span>
-                    <span>{item.receiver_campus}</span>
+                    <span>appreciated</span>
+
+                    <strong>{item.receiver_name}</strong>
                   </div>
 
-                  <div className="recent-kudos-tags">
+                  <p className="kudos-message">
+                    {item.message}
+                  </p>
+
+                  <div className="kudos-meta">
+
+                    <span>
+                      {item.giver_campus}
+                    </span>
+
+                    <span className="kudos-arrow">
+                      →
+                    </span>
+
+                    <span>
+                      {item.receiver_campus}
+                    </span>
+
+                  </div>
+
+                  <div className="kudos-item-tags">
+
                     {item.tags.map(itemTag => (
-                      <span key={itemTag.id}>{itemTag.name}</span>
+                      <span key={itemTag.id}>
+                        {itemTag.name}
+                      </span>
                     ))}
+
                   </div>
 
-                  <small>
-                    {new Date(item.created_at).toLocaleString("en-IN")}
-                  </small>
+                  <div className="kudos-footer">
 
-                  {canWithdraw(item) && (
-                    <button
-                      className="withdraw-btn"
-                      onClick={() => withdrawKudos(item.id)}
-                    >
-                      Withdraw
-                    </button>
-                  )}
+                    <small>
+                      {new Date(
+                        item.created_at
+                      ).toLocaleString("en-IN")}
+                    </small>
+
+                    {canWithdraw(item) && (
+                      <button
+                        className="kudos-withdraw"
+                        onClick={() =>
+                          withdrawKudos(item.id)
+                        }
+                      >
+                        Withdraw
+                      </button>
+                    )}
+
+                  </div>
+
                 </div>
+
+                <div className="kudos-heart">
+                  ♡
+                </div>
+
               </div>
+
             ))}
+
           </div>
+
         ) : (
-          <div className="empty-state">
-            <div className="empty-icon">♡</div>
-            <h2>No kudos found</h2>
+
+          <div className="kudos-empty">
+
+            <div className="kudos-empty-icon">
+              ♡
+            </div>
+
+            <h3>No kudos found</h3>
+
             <p>
-              Try another search or filter, or be the first to appreciate
-              someone!
+              Try another search or filter, or be the first
+              to appreciate someone!
             </p>
+
           </div>
+
         )}
+
       </section>
+
+      {/* BOTTOM CTA */}
+      <section className="kudos-cta">
+
+        <div className="kudos-cta-icon">
+          ✦
+        </div>
+
+        <div className="kudos-cta-content">
+          <h2>
+            Appreciation makes a community stronger.
+          </h2>
+
+          <p>
+            Take a moment to recognize someone's contribution.
+          </p>
+        </div>
+
+        <a href="/kudos">
+          Give Kudos
+          <span>→</span>
+        </a>
+
+      </section>
+
     </div>
   );
 }
