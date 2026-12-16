@@ -55,10 +55,6 @@ function Home() {
   return (
     <div className="home-page">
 
-      {/* ========================================
-          PAGE HEADER
-      ======================================== */}
-
       <div className="home-page-header">
         <div>
           <h1>Good to see you again 👋</h1>

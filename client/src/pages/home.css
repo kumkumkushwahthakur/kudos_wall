@@ -831,3 +831,186 @@
     margin-left: 60px;
   }
 }
+
+
+/* EXTRA COMPACT HOME PAGE */
+
+@media (min-width: 1101px) {
+
+  .home-page {
+    padding-bottom: 12px;
+  }
+
+  .home-page-header {
+    margin-bottom: 14px;
+  }
+
+  .home-page-header h1 {
+    font-size: 24px;
+  }
+
+  .home-page-header p {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+
+  .home-hero {
+    min-height: 150px;
+    margin-bottom: 13px;
+    padding: 20px 26px;
+    border-radius: 13px;
+  }
+
+  .home-hero-content {
+    max-width: 500px;
+  }
+
+  .home-hero-label {
+    margin-bottom: 8px;
+    font-size: 9px;
+  }
+
+  .home-hero h2 {
+    font-size: 25px;
+    line-height: 1.2;
+  }
+
+  .home-hero-content > p {
+    margin: 9px 0 13px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .home-hero-button {
+    height: 34px;
+    padding: 0 13px;
+    font-size: 11px;
+  }
+
+  .home-hero-decoration {
+    width: 230px;
+  }
+
+  .hero-circle-one {
+    width: 190px;
+    height: 190px;
+  }
+
+  .hero-circle-two {
+    width: 125px;
+    height: 125px;
+  }
+
+  .hero-star {
+    font-size: 42px;
+  }
+
+  .hero-heart {
+    font-size: 28px;
+  }
+
+  .home-stats {
+    gap: 11px;
+    margin-bottom: 13px;
+  }
+
+  .home-stat-card {
+    min-height: 95px;
+    padding: 13px;
+    border-radius: 11px;
+  }
+
+  .home-stat-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+
+  .home-stat-label {
+    font-size: 9px;
+  }
+
+  .home-stat-card h3 {
+    margin: 11px 0 4px;
+    font-size: 24px;
+  }
+
+  .home-stat-card > p {
+    font-size: 10px;
+  }
+
+  .home-progress {
+    margin-top: 8px;
+  }
+
+  .home-main-grid {
+    gap: 12px;
+  }
+
+  .home-card {
+    border-radius: 11px;
+  }
+
+  .home-card-header {
+    padding: 13px 15px 10px;
+  }
+
+  .home-card-header h2 {
+    font-size: 15px;
+  }
+
+  .home-card-header p {
+    font-size: 11px;
+  }
+
+  .home-kudos-list,
+  .home-members {
+    padding: 0 15px;
+  }
+
+  .home-kudos-item {
+    gap: 9px;
+    padding: 11px 0;
+  }
+
+  .home-kudos-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+  }
+
+  .home-kudos-title,
+  .home-kudos-body > p {
+    font-size: 11px;
+  }
+
+  .home-tags span {
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+
+  .home-member {
+    min-height: 53px;
+    gap: 8px;
+  }
+
+  .home-member-avatar {
+    width: 31px;
+    height: 31px;
+    font-size: 11px;
+  }
+
+  .home-member-info h3 {
+    font-size: 11px;
+  }
+
+  .home-member-info p,
+  .home-member-score {
+    font-size: 10px;
+  }
+
+  .home-cta {
+    margin-top: 12px;
+    padding: 13px 16px;
+  }
+}

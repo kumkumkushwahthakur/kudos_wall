@@ -1,13 +1,46 @@
 
 import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+import {
+  House,
+  Heart,
+  Trophy,
+  UsersRound,
+  CircleUserRound,
+  Flag,
+  CalendarDays,
+  Building2,
+  ShieldCheck,
+  LogOut,
+} from "lucide-react";
 import { getUserRole } from "../utils/auth";
 
 function Sidebar() {
   const navigate = useNavigate();
-  const role = getUserRole();
-
   const [user, setUser] = useState(null);
+  const [sidebarWidth, setSidebarWidth] = useState(250);
+
+  useEffect(() => {
+    document.documentElement.style.setProperty(
+      "--sidebar-width",
+      `${sidebarWidth}px`
+    );
+
+    return () => {
+      document.documentElement.style.removeProperty(
+        "--sidebar-width"
+      );
+    };
+  }, [sidebarWidth]);
+
+  function handleResize(e) {
+    const newWidth = Math.min(
+      380,
+      Math.max(200, e.clientX)
+    );
+
+    setSidebarWidth(newWidth);
+  }
 
   useEffect(() => {
     async function fetchUser() {
@@ -19,7 +52,6 @@ function Sidebar() {
         const response = await fetch(
           "http://127.0.0.1:8000/api/auth/me",
           {
-            method: "GET",
             headers: {
               Authorization: `Bearer ${token}`,
             },
@@ -45,22 +77,28 @@ function Sidebar() {
     navigate("/login");
   }
 
+  const role = user?.role || getUserRole();
+
   const commonLinks = [
-    { path: "/home", label: "Home", icon: "⌂" },
-    { path: "/kudos", label: "Kudos Wall", icon: "♡" },
-    { path: "/leaderboard", label: "Leaderboard", icon: "♛" },
-    { path: "/people", label: "People", icon: "♙" },
-    { path: "/profile", label: "My Profile", icon: "⚙" },
+    { path: "/home", label: "Home", icon: House },
+    { path: "/kudos", label: "Kudos Wall", icon: Heart },
+    { path: "/leaderboard", label: "Leaderboard", icon: Trophy },
+    { path: "/people", label: "People", icon: UsersRound },
+    { path: "/profile", label: "My Profile", icon: CircleUserRound },
   ];
 
   const initial =
     user?.name?.trim()?.charAt(0).toUpperCase() || "U";
 
-  const displayRole = role
-    ? role.replaceAll("_", " ")
-    : "Member";
+  const displayRole = {
+    member: "Member",
+    campus_admin: "Campus Admin",
+    org_admin: "Organization Admin",
+  }[role] || "Member";
 
   function renderLink(item) {
+    const Icon = item.icon;
+
     return (
       <NavLink
         key={item.path}
@@ -70,16 +108,20 @@ function Sidebar() {
           isActive ? "sidebar-link active" : "sidebar-link"
         }
       >
-        <span className="sidebar-link-icon">{item.icon}</span>
-        <span className="sidebar-link-label">{item.label}</span>
-        <span className="sidebar-active-indicator" />
+        <span className="sidebar-link-icon">
+          <Icon size={19} strokeWidth={1.8} />
+        </span>
+
+        <span className="sidebar-link-label">
+          {item.label}
+        </span>
       </NavLink>
     );
   }
 
   return (
     <aside className="sidebar">
-      {/* Brand */}
+
       <div className="sidebar-logo">
         <div className="logo-icon">K</div>
 
@@ -89,69 +131,78 @@ function Sidebar() {
         </div>
       </div>
 
-      {/* Navigation */}
       <nav className="sidebar-menu">
-        <p className="menu-heading">MAIN MENU</p>
 
-        <div className="sidebar-nav-group">
-          {commonLinks.map(renderLink)}
+        <div className="sidebar-section">
+          <p className="menu-heading">MAIN MENU</p>
+
+          <div className="sidebar-nav-group">
+            {commonLinks.map(renderLink)}
+          </div>
         </div>
 
         {(role === "campus_admin" || role === "org_admin") && (
-          <>
-            <p className="menu-heading account-heading">
-              CAMPUS ADMINISTRATION
-            </p>
+          <div className="sidebar-section">
+            <p className="menu-heading">ADMINISTRATION</p>
 
             <div className="sidebar-nav-group">
               {renderLink({
                 path: "/reports",
-                label: "Reports",
-                icon: "⚑",
+                label: "Manage Reports",
+                icon: Flag,
+              })}
+
+              {renderLink({
+                path: "/digests",
+                label: "Weekly Digests",
+                icon: CalendarDays,
               })}
             </div>
-          </>
+          </div>
         )}
 
         {role === "org_admin" && (
-          <>
-            <p className="menu-heading account-heading">
-              ORGANISATION
+          <div className="sidebar-section">
+            <p className="menu-heading">
+              ORGANIZATION MANAGEMENT
             </p>
 
             <div className="sidebar-nav-group">
               {renderLink({
                 path: "/manage-campuses",
                 label: "Manage Campuses",
-                icon: "⌂",
+                icon: Building2,
               })}
 
               {renderLink({
                 path: "/manage-roles",
-                label: "Manage Roles",
-                icon: "♙",
-              })}
-
-              {renderLink({
-                path: "/digests",
-                label: "Weekly Digests",
-                icon: "▤",
+                label: "Manage Users & Roles",
+                icon: ShieldCheck,
               })}
             </div>
-          </>
+          </div>
         )}
+
       </nav>
 
-      {/* User Account */}
       <div className="sidebar-bottom">
-        <div className="sidebar-account-label">YOUR ACCOUNT</div>
+
+        <div className="sidebar-account-label">
+          YOUR ACCOUNT
+        </div>
 
         <div className="sidebar-user">
           <div className="user-avatar">{initial}</div>
 
           <div className="sidebar-user-info">
             <h4>{user?.name || "Loading..."}</h4>
-            <p>{user?.campus || displayRole}</p>
+            <p>{displayRole}</p>
+
+            {user?.campus && (
+              <p className="sidebar-user-campus">
+                {user.campus}
+              </p>
+            )}
           </div>
 
           <span className="user-status-dot" />
@@ -162,13 +213,31 @@ function Sidebar() {
           className="logout-btn"
           onClick={handleLogout}
         >
-          <span className="logout-icon">↪</span>
+          <span className="logout-icon">
+            <LogOut size={17} strokeWidth={1.8} />
+          </span>
+
           <span>Logout</span>
         </button>
+
       </div>
+
+      {/* Sidebar Resize Handle */}
+      <div
+        className="sidebar-resize-handle"
+        onPointerDown={(e) => {
+          e.preventDefault();
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={(e) => {
+          if (e.buttons === 1) {
+            handleResize(e);
+          }
+        }}
+      />
+
     </aside>
   );
 }
 
 export default Sidebar;
-

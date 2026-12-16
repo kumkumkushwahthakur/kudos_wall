@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Layout from "./components/Layout";
@@ -8,6 +9,8 @@ import KudosWall from "./pages/KudosWall";
 import Leaderboard from "./pages/Leaderboard";
 import Student from "./pages/Student";
 import Profile from "./pages/Profile";
+import UserProfile from "./pages/UserProfile";
+import Notifications from "./pages/Notifications";
 
 import Reports from "./pages/Reports";
 import ManageCampuses from "./pages/ManageCampuses";
@@ -24,12 +27,9 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-
-        {/* Public Routes */}
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
 
-        {/* Protected Routes */}
         <Route
           element={
             <ProtectedRoute
@@ -38,21 +38,21 @@ function App() {
           }
         >
           <Route element={<Layout />}>
-
-            {/* Default */}
             <Route
               path="/"
               element={<Navigate to="/home" replace />}
             />
 
-            {/* Common Pages */}
             <Route path="/home" element={<Home />} />
             <Route path="/kudos" element={<KudosWall />} />
             <Route path="/leaderboard" element={<Leaderboard />} />
-            <Route path="/people" element={<Student />} />
-            <Route path="/profile" element={<Profile />} />
 
-            {/* Campus Admin + Org Admin */}
+            <Route path="/people" element={<Student />} />
+            <Route path="/people/:userId" element={<UserProfile />} />
+
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/notifications" element={<Notifications />} />
+
             <Route
               element={
                 <ProtectedRoute
@@ -61,14 +61,12 @@ function App() {
               }
             >
               <Route path="/reports" element={<Reports />} />
+              <Route path="/digests" element={<Digests />} />
             </Route>
 
-            {/* Org Admin Only */}
             <Route
               element={
-                <ProtectedRoute
-                  allowedRoles={["org_admin"]}
-                />
+                <ProtectedRoute allowedRoles={["org_admin"]} />
               }
             >
               <Route
@@ -80,22 +78,14 @@ function App() {
                 path="/manage-roles"
                 element={<ManageRoles />}
               />
-
-              <Route
-                path="/digests"
-                element={<Digests />}
-              />
             </Route>
-
           </Route>
         </Route>
 
-        {/* Unknown URL */}
         <Route
           path="*"
           element={<Navigate to="/home" replace />}
         />
-
       </Routes>
     </BrowserRouter>
   );

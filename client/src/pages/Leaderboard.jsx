@@ -80,7 +80,6 @@ function Leaderboard() {
           </p>
 
         </div>
-
         <div className="leaderboard-hero-art">
           ♛
         </div>

@@ -1,40 +1,66 @@
 
-import { useState } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Outlet, useNavigate } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import GiveKudosModal from "./GiveKudosModal";
 
 function Layout() {
   const [showModal, setShowModal] = useState(false);
   const [notification, setNotification] = useState("");
+  const [unreadCount, setUnreadCount] = useState(0);
 
-  const location = useLocation();
+  const navigate = useNavigate();
 
-  const titles = {
-    "/home": "Home",
-    "/kudos": "Kudos Wall",
-    "/leaderboard": "Leaderboard",
-    "/people": "People",
-    "/profile": "My Profile",
-    "/reports": "Reports",
-    "/manage-campuses": "Manage Campuses",
-    "/manage-roles": "Manage Roles",
-    "/digests": "Digests",
-  };
+  useEffect(() => {
+    async function fetchUnreadCount() {
+      try {
+        const token = localStorage.getItem("token");
 
-  const currentTitle = titles[location.pathname] || "Dashboard";
+        if (!token) return;
+
+        const response = await fetch(
+          "http://127.0.0.1:8000/api/notifications/unread-count",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+        setUnreadCount(data.unread_count);
+      } catch (error) {
+        console.error("Notification count error:", error);
+      }
+    }
+
+    fetchUnreadCount();
+
+    window.addEventListener("focus", fetchUnreadCount);
+    window.addEventListener("notifications-updated", fetchUnreadCount);
+
+    return () => {
+      window.removeEventListener("focus", fetchUnreadCount);
+      window.removeEventListener("notifications-updated", fetchUnreadCount);
+    };
+  }, []);
 
   async function handleKudosSubmit(kudosData) {
     const token = localStorage.getItem("token");
 
-    const response = await fetch("http://127.0.0.1:8000/api/kudos/", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(kudosData),
-    });
+    const response = await fetch(
+      "http://127.0.0.1:8000/api/kudos/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(kudosData),
+      }
+    );
 
     const data = await response.json();
 
@@ -58,24 +84,21 @@ function Layout() {
 
       <main className="main-area">
         <header className="topbar">
-          <div className="topbar-heading">
-            <div className="breadcrumb">
-              <span>Workspace</span>
-              <span className="breadcrumb-separator">/</span>
-              <span className="breadcrumb-current">{currentTitle}</span>
-            </div>
-
-            <h2>{currentTitle}</h2>
-          </div>
-
           <div className="topbar-actions">
             <button
               type="button"
               className="notification-btn"
-              aria-label="Notifications"
+              aria-label={`Notifications, ${unreadCount} unread`}
               title="Notifications"
+              onClick={() => navigate("/notifications")}
             >
-              ♧
+              <span className="bell-icon">🔔</span>
+
+              {unreadCount > 0 && (
+                <span className="notification-badge">
+                  {unreadCount > 99 ? "99+" : unreadCount}
+                </span>
+              )}
             </button>
 
             <button

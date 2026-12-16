@@ -1043,3 +1043,495 @@
   }
 
 }
+
+
+/* KUDOS CARD DETAILS */
+
+.kudos-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.kudos-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.kudos-item-label {
+  color: #8965c8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.kudos-people-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.kudos-person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kudos-person-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.kudos-person-details strong {
+  color: #40334f;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.kudos-person-details small {
+  color: #968ba3;
+  font-size: 9px;
+}
+
+.kudos-person-role {
+  color: #a397b5;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.kudos-people-arrow {
+  color: #9875d0;
+  text-align: center;
+}
+
+.receiver-avatar {
+  background: #e8edff;
+  color: #6076c8;
+}
+
+.kudos-message-box {
+  margin: 14px 0 12px;
+  padding: 13px 14px;
+  border: 1px solid #e9e2f5;
+  border-left: 4px solid #8965d2;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #faf8ff, #f5f2fc);
+}
+
+.kudos-message-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #8060bd;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.kudos-message {
+  margin: 0;
+  color: #463b57;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.kudos-actions {
+  margin-top: 10px;
+}
+
+.report-btn,
+.report-submit-btn,
+.report-cancel-btn {
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.report-btn {
+  border: 1px solid #e8e1f0;
+  background: white;
+  color: #7960a7;
+}
+
+.report-btn:hover {
+  background: #f5f0ff;
+}
+
+.report-form {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #e9e2f5;
+  border-radius: 9px;
+  background: #faf8fe;
+}
+
+.report-form h4 {
+  margin-bottom: 9px;
+  color: #40334f;
+  font-size: 12px;
+}
+
+.report-form textarea {
+  width: 100%;
+  min-height: 75px;
+  padding: 9px;
+  border: 1px solid #e5dfed;
+  border-radius: 7px;
+  outline: none;
+  resize: vertical;
+  font: inherit;
+  font-size: 11px;
+}
+
+.report-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.report-submit-btn {
+  border: 0;
+  background: #7652d1;
+  color: white;
+}
+
+.report-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.report-cancel-btn {
+  border: 1px solid #e5dfed;
+  background: white;
+  color: #766b83;
+}
+
+.kudos-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 12px 15px;
+  border: 1px solid #ccebdc;
+  border-radius: 9px;
+  background: #f1fbf5;
+  color: #23835c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .kudos-people-row {
+    grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .kudos-person {
+    gap: 6px;
+  }
+
+  .kudos-person-details strong {
+    font-size: 10px;
+  }
+
+  .kudos-person-details small {
+    font-size: 8px;
+  }
+
+  .kudos-avatar {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+
+/* COMPACT KUDOS CARDS */
+
+.kudos-item {
+  padding: 13px;
+  gap: 8px;
+  min-height: auto;
+  border-radius: 12px;
+}
+
+.kudos-item-top {
+  margin-bottom: 8px;
+}
+
+.kudos-people-row {
+  gap: 6px;
+}
+
+.kudos-avatar {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 9px;
+}
+
+.kudos-person {
+  gap: 7px;
+}
+
+.kudos-person-details strong {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.kudos-person-details small {
+  font-size: 9px;
+}
+
+/* SMALLER MESSAGE BOX */
+
+.kudos-message-box {
+  width: 100%;
+  margin: 9px 0;
+  padding: 9px 11px;
+  border: 1px solid #eee8f7;
+  border-left: 3px solid #9875d5;
+  border-radius: 8px;
+  background: #faf8fd;
+  box-shadow: none;
+}
+
+.kudos-message-label {
+  margin-bottom: 5px;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.kudos-message {
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* COMPACT TAGS */
+
+.kudos-item-tags {
+  gap: 5px;
+}
+
+.kudos-item-tags span {
+  padding: 4px 8px;
+  font-size: 9px;
+}
+
+/* SMALLER FOOTER */
+
+.kudos-footer {
+  margin-top: 7px;
+}
+
+.kudos-footer small {
+  font-size: 9px;
+}
+
+/* TRANSPARENT REPORT BUTTON */
+
+.report-btn {
+  padding: 6px 12px;
+  border: 1px solid #e5dcef;
+  border-radius: 7px;
+  background: transparent;
+  color: #ed1c1c;
+  font-size: 10px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  background-color: rgba(240, 12, 12, 0.112);
+  border-color: rgba(255, 0, 0, 0.286);
+}
+
+.report-btn:hover {
+  border-color: #bda8e4;
+  background: #f8f5fd;
+  color: #6846b2;
+}
+
+/* COMPACT REPORT FORM */
+
+.report-form {
+  margin-top: 9px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.report-form textarea {
+  min-height: 65px;
+  font-size: 11px;
+}
+
+.kudos-message-box {
+  margin: 9px 0;
+  padding: 10px 12px;
+  border: 1px solid #eee8f5;
+  border-left: 1px solid #eee8f5;
+  border-radius: 9px;
+  background: #faf9fd;
+  box-shadow: none;
+}
+
+/* COMPACT RECTANGULAR MESSAGE BOX */
+
+.kudos-message-box {
+  width: 100%;
+  min-height: auto;
+  margin: 7px 0;
+  padding: 7px 11px;
+  border: 1px solid #eee8f5;
+  border-radius: 7px;
+  background: #faf9fd;
+  box-shadow: none;
+}
+
+.kudos-message-label {
+  margin-bottom: 3px;
+  font-size: 8px;
+  line-height: 1.2;
+}
+
+.kudos-message {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 200px;
+}
+.kudos-message-box {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 7px 12px;
+  margin: 7px 0;
+  border: 1px solid #eee8f5;
+  border-radius: 6px;
+  background: #faf9fd;
+  box-sizing: border-box;
+}
+
+.kudos-message-label {
+  margin-bottom: 3px;
+  font-size: 8px;
+}
+
+.kudos-message {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+
+/* REPORTED BUTTON */
+
+.report-btn.reported-btn,
+.report-btn.reported-btn:hover,
+.report-btn.reported-btn:focus,
+.report-btn.reported-btn:active {
+  background-color: rgba(240, 12, 12, 0.112);
+  border-color: rgba(255, 0, 0, 0.286);
+  color: #ed1c1c;
+  cursor: not-allowed;
+  opacity: 1;
+  box-shadow: none;
+  transform: none;
+}
+
+/* REPORT BUTTON HOVER */
+
+.report-btn:not(:disabled):hover {
+  border-color: rgba(255, 0, 0, 0.286);
+  background-color: rgba(240, 12, 12, 0.112);
+  color: #ed1c1c;
+}
+
+/* REVERT BUTTON */
+
+.report-cancel-btn {
+  cursor: pointer;
+}
+
+.report-cancel-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+
+/* REPORT ACTION BUTTONS */
+
+.kudos-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.report-action-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.report-btn.reported-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 6px 12px;
+  margin: 0;
+  border: 1px solid rgba(255, 0, 0, 0.286);
+  border-radius: 7px;
+  background-color: rgba(240, 12, 12, 0.112);
+  color: #ed1c1c;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.report-cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 6px 12px;
+  margin: 0;
+  border: 1px solid #e5dfed;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #766b83;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.report-cancel-btn:hover:not(:disabled) {
+  border-color: #cbb9e8;
+  background: #f7f3ff;
+  color: #6846b2;
+}
+
+.report-cancel-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.report-btn:disabled {
+  cursor: not-allowed;
+}
+
+.report-action-group button {
+  flex-shrink: 0;
+}
