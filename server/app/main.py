@@ -53,6 +53,7 @@ app.add_middleware(
         "http://127.0.0.1:5173",
         "http://127.0.0.1:5174",
         "http://127.0.0.1:5175",
+        "https://kudos-wall-qqvd.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -72,10 +73,6 @@ def update_database_schema():
     table_names = inspector.get_table_names()
 
     with engine.begin() as connection:
-
-        # ======================================
-        # KUDOS TABLE UPDATES
-        # ======================================
 
         if "kudos" in table_names:
 
@@ -109,10 +106,6 @@ def update_database_schema():
                     ADD COLUMN edited_at TIMESTAMPTZ
                 """))
 
-        # ======================================
-        # REPORTS TABLE UPDATES
-        # ======================================
-
         if "reports" in table_names:
 
             report_columns = {
@@ -143,10 +136,6 @@ def update_database_schema():
                     ALTER TABLE reports
                     ADD COLUMN resolved_by INTEGER
                 """))
-
-        # ======================================
-        # WEEKLY DIGESTS TABLE UPDATES
-        # ======================================
 
         if "weekly_digests" in table_names:
 

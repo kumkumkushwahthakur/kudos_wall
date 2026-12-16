@@ -14,7 +14,7 @@ function Notifications() {
       setError("");
 
       const response = await fetch(
-        "http://127.0.0.1:8000/api/notifications/",
+        "https://kudos-wall.onrender.com/api/notifications/",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -43,7 +43,7 @@ function Notifications() {
   async function markAsRead(notificationId) {
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/api/notifications/${notificationId}/read`,
+        `https://kudos-wall.onrender.com/api/notifications/${notificationId}/read`,
         {
           method: "PATCH",
           headers: {
@@ -73,7 +73,7 @@ function Notifications() {
   async function markAllAsRead() {
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/notifications/read-all",
+        "https://kudos-wall.onrender.com/api/notifications/read-all",
         {
           method: "PATCH",
           headers: {

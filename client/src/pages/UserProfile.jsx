@@ -17,7 +17,7 @@ function UserProfile() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `http://127.0.0.1:8000/api/users/${userId}`,
+          `https://kudos-wall.onrender.com/api/users/${userId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

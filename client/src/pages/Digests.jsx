@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./digests.css";
 
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "https://kudos-wall.onrender.com/api";
 
 function getRole() {
   const token = localStorage.getItem("token");

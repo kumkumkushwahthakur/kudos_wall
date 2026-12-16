@@ -17,8 +17,8 @@ function Leaderboard() {
 
       const url =
         campus === "All Campuses"
-          ? "http://127.0.0.1:8000/api/leaderboard/"
-          : `http://127.0.0.1:8000/api/leaderboard/?campus=${encodeURIComponent(
+          ? "https://kudos-wall.onrender.com/api/leaderboard/"
+          : `https://kudos-wall.onrender.com/api/leaderboard/?campus=${encodeURIComponent(
               campus
             )}`;
 

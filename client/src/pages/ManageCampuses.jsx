@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "./manageCampuses.css";
 
-const API_BASE = "http://127.0.0.1:8000/api/campuses";
+const API_BASE = "https://kudos-wall.onrender.com/api/campuses";
 
 function ManageCampuses() {
   const [campuses, setCampuses] = useState([]);

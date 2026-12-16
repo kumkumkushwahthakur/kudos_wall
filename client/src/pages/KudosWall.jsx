@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "./kudosWall.css";
 
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "https://kudos-wall.onrender.com/api";
 
 function KudosWall() {
   const [kudos, setKudos] = useState([]);

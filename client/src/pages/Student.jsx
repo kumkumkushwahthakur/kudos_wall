@@ -28,7 +28,7 @@ function People() {
   const fetchCampusStats = async () => {
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/users/campus-stats",
+        "https://kudos-wall.onrender.com/api/users/campus-stats",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -63,7 +63,7 @@ function People() {
       }
 
       const response = await fetch(
-        `http://127.0.0.1:8000/api/users/search?${params.toString()}`,
+        `https://kudos-wall.onrender.com/api/users/search?${params.toString()}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

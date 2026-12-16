@@ -19,7 +19,7 @@ function Layout() {
         if (!token) return;
 
         const response = await fetch(
-          "http://127.0.0.1:8000/api/notifications/unread-count",
+          "https://kudos-wall.onrender.com/api/notifications/unread-count",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -51,7 +51,7 @@ function Layout() {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      "http://127.0.0.1:8000/api/kudos/",
+      "https://kudos-wall.onrender.com/api/kudos/",
       {
         method: "POST",
         headers: {
