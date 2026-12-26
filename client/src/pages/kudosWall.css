@@ -1,0 +1,1537 @@
+/* ========================================
+   KUDOS WALL PAGE
+======================================== */
+
+.kudos-page {
+  width: 100%;
+  padding-bottom: 35px;
+  color: #241a38;
+}
+
+
+/* ========================================
+   PAGE HEADER
+======================================== */
+
+.kudos-page-header {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.kudos-page-header h1 {
+  margin: 0;
+  color: #241936;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.kudos-page-header p {
+  margin: 8px 0 0;
+  color: #8e849e;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+
+/* ========================================
+   HERO
+======================================== */
+
+.kudos-hero {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 220px;
+  margin-bottom: 22px;
+  padding: 36px 40px;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  background:
+    radial-gradient(
+      circle at 88% 25%,
+      rgba(255, 255, 255, 0.26),
+      transparent 25%
+    ),
+    linear-gradient(
+      115deg,
+      #3b246e 0%,
+      #6541a9 50%,
+      #8565d4 100%
+    );
+
+  box-shadow:
+    0 12px 30px rgba(67, 42, 113, 0.13);
+}
+
+.kudos-hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 600px;
+}
+
+.kudos-hero-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 12px;
+
+  color: #d9c9ff;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.kudos-hero-label span {
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.kudos-hero h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.17;
+  letter-spacing: -0.8px;
+}
+
+.kudos-hero-content > p {
+  max-width: 500px;
+
+  margin: 14px 0 0;
+
+  color: #ddd3f0;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+
+/* ========================================
+   HERO DECORATION
+======================================== */
+
+.kudos-hero-decoration {
+  position: absolute;
+
+  right: 35px;
+  top: 0;
+
+  width: 330px;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+.kudos-circle-one,
+.kudos-circle-two {
+  position: absolute;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+}
+
+.kudos-circle-one {
+  width: 260px;
+  height: 260px;
+
+  right: -55px;
+  top: -20px;
+}
+
+.kudos-circle-two {
+  width: 165px;
+  height: 165px;
+
+  right: 35px;
+  top: 28px;
+}
+
+.kudos-star {
+  position: absolute;
+
+  right: 85px;
+  top: 48px;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 52px;
+}
+
+.kudos-heart {
+  position: absolute;
+
+  right: 55px;
+  bottom: 32px;
+
+  color: rgba(255, 255, 255, 0.3);
+
+  font-size: 34px;
+}
+
+
+/* ========================================
+   ERROR
+======================================== */
+
+.kudos-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 20px;
+  padding: 13px 16px;
+
+  border: 1px solid #f0d0d0;
+  border-radius: 9px;
+
+  background: #fff7f7;
+  color: #ad4b4b;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.kudos-error span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 20px;
+  height: 20px;
+
+  border-radius: 50%;
+
+  background: #f3d9d9;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+
+/* ========================================
+   FILTER CARD
+======================================== */
+
+.kudos-filter-card {
+  margin-bottom: 18px;
+
+  border: 1px solid #e9e4f0;
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 4px 16px rgba(47, 31, 73, 0.035);
+}
+
+
+/* ========================================
+   FILTER HEADER
+======================================== */
+
+.kudos-filter-header {
+  padding: 20px 20px 15px;
+
+  border-bottom: 1px solid #eeeaf3;
+}
+
+.kudos-section-label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #8664cc;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.kudos-filter-header h2 {
+  margin: 0 0 6px;
+
+  color: #2c2040;
+
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.kudos-filter-header p {
+  margin: 0;
+
+  color: #9c92a8;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+/* ========================================
+   FILTER BODY
+======================================== */
+
+.kudos-filter-body {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) 220px;
+
+  gap: 12px;
+
+  padding: 18px 20px 12px;
+}
+
+.kudos-search-box,
+.kudos-select-box {
+  height: 43px;
+
+  border: 1px solid #e5dfed;
+  border-radius: 8px;
+
+  background: #faf9fc;
+}
+
+.kudos-search-box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 0 12px;
+}
+
+.kudos-search-box span {
+  color: #8967cc;
+  font-size: 20px;
+}
+
+.kudos-search-box input {
+  width: 100%;
+  height: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #392c4b;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.kudos-search-box input::placeholder {
+  color: #aaa1b2;
+  font-weight: 500;
+}
+
+.kudos-select-box select {
+  width: 100%;
+  height: 100%;
+
+  padding: 0 12px;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #5e536d;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+/* ========================================
+   TAG FILTERS
+======================================== */
+
+.kudos-tags-section {
+  padding: 4px 20px 18px;
+}
+
+.kudos-filter-label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #aaa0b1;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.kudos-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+.kudos-tag {
+  padding: 7px 12px;
+
+  border: 1px solid #e6e0ef;
+  border-radius: 20px;
+
+  background: #ffffff;
+
+  color: #877c93;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.kudos-tag:hover {
+  border-color: #d4c5ed;
+
+  background: #f7f3ff;
+
+  color: #7652d1;
+}
+
+.kudos-tag.active {
+  border-color: #7652d1;
+
+  background: #7652d1;
+
+  color: #ffffff;
+}
+
+
+/* ========================================
+   KUDOS WALL CARD
+======================================== */
+
+.kudos-wall-card {
+  min-width: 0;
+
+  border: 1px solid #e9e4f0;
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 4px 16px rgba(47, 31, 73, 0.035);
+}
+
+
+/* ========================================
+   WALL HEADER
+======================================== */
+
+.kudos-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 20px 20px 15px;
+
+  border-bottom: 1px solid #eeeaf3;
+}
+
+.kudos-card-header h2 {
+  margin: 0 0 6px;
+
+  color: #2c2040;
+
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.kudos-card-header p {
+  margin: 0;
+
+  color: #9c92a8;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.kudos-count {
+  padding-top: 3px;
+
+  color: #7652d1;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+
+/* ========================================
+   KUDOS CARDS GRID
+======================================== */
+
+.kudos-list {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+
+  padding: 18px 20px 20px;
+}
+
+
+/* ========================================
+   SMALL KUDOS CARD
+======================================== */
+
+.kudos-item {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 11px;
+
+  min-width: 0;
+  min-height: 165px;
+
+  padding: 16px;
+
+  border: 1px solid #e9e4f0;
+  border-radius: 13px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 3px 12px rgba(47, 31, 73, 0.035);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.kudos-item:hover {
+  transform: translateY(-2px);
+
+  border-color: #ddd2ef;
+
+  box-shadow:
+    0 8px 20px rgba(47, 31, 73, 0.07);
+}
+
+
+/* ========================================
+   AVATAR
+======================================== */
+
+.kudos-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 39px;
+  height: 39px;
+
+  border-radius: 10px;
+
+  background: #f0e9ff;
+
+  color: #7652ce;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+
+/* ========================================
+   KUDOS CONTENT
+======================================== */
+
+.kudos-item-body {
+  flex: 1;
+
+  min-width: 0;
+
+  padding-right: 12px;
+}
+
+.kudos-title {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #3a2d4b;
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.kudos-title strong {
+  font-weight: 800;
+}
+
+.kudos-title span {
+  margin: 0 3px;
+
+  color: #9b91a5;
+
+  font-weight: 500;
+}
+
+.kudos-message {
+  margin: 0 0 10px;
+
+  color: #81778d;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1.55;
+
+  word-break: break-word;
+}
+
+
+/* ========================================
+   CAMPUS
+======================================== */
+
+.kudos-meta {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  margin-bottom: 10px;
+
+  color: #9d93a9;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.kudos-arrow {
+  color: #b5a9c2;
+}
+
+
+/* ========================================
+   CARD TAGS
+======================================== */
+
+.kudos-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 5px;
+}
+
+.kudos-item-tags span {
+  padding: 5px 8px;
+
+  border-radius: 20px;
+
+  background: #f1ebff;
+
+  color: #7955ca;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+
+/* ========================================
+   CARD FOOTER
+======================================== */
+
+.kudos-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  margin-top: 11px;
+}
+
+.kudos-footer small {
+  color: #aaa1b0;
+
+  font-size: 9px;
+  font-weight: 500;
+}
+
+
+/* ========================================
+   WITHDRAW BUTTON
+======================================== */
+
+.kudos-withdraw {
+  padding: 5px 8px;
+
+  border: 1px solid #eadfea;
+  border-radius: 6px;
+
+  background: #ffffff;
+
+  color: #a05b70;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.kudos-withdraw:hover {
+  border-color: #d9b9c6;
+
+  background: #fff5f8;
+}
+
+
+/* ========================================
+   HEART
+======================================== */
+
+.kudos-item > .kudos-heart {
+  position: absolute;
+
+  top: 13px;
+  right: 13px;
+
+  color: #9a6fe3;
+
+  font-size: 17px;
+}
+
+
+/* ========================================
+   LOADING
+======================================== */
+
+.kudos-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 220px;
+
+  color: #9b91a6;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.kudos-loader {
+  width: 27px;
+  height: 27px;
+
+  margin-bottom: 11px;
+
+  border: 3px solid #eee8f7;
+
+  border-top-color: #7854cf;
+
+  border-radius: 50%;
+
+  animation: kudos-spin 0.8s linear infinite;
+}
+
+@keyframes kudos-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.kudos-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 220px;
+
+  padding: 20px;
+
+  text-align: center;
+}
+
+.kudos-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  margin-bottom: 12px;
+
+  border-radius: 13px;
+
+  background: #f1ebff;
+
+  color: #8764d6;
+
+  font-size: 21px;
+}
+
+.kudos-empty h3 {
+  margin: 0 0 6px;
+
+  color: #382b4a;
+
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.kudos-empty p {
+  max-width: 280px;
+
+  margin: 0;
+
+  color: #a098a9;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1.55;
+}
+
+
+/* ========================================
+   BOTTOM CTA
+======================================== */
+
+.kudos-cta {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  margin-top: 18px;
+
+  padding: 19px 22px;
+
+  border: 1px solid #e4daf4;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      100deg,
+      #f3eeff,
+      #f8f5ff
+    );
+}
+
+.kudos-cta-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 11px;
+
+  background: #e5dafb;
+
+  color: #7551ca;
+
+  font-size: 19px;
+}
+
+.kudos-cta-content {
+  flex: 1;
+}
+
+.kudos-cta-content h2 {
+  margin: 0 0 5px;
+
+  color: #34264a;
+
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.kudos-cta-content p {
+  margin: 0;
+
+  color: #958ba2;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.kudos-cta > a {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  height: 38px;
+
+  padding: 0 15px;
+
+  border-radius: 8px;
+
+  background: #7652d1;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 11px;
+  font-weight: 750;
+
+  white-space: nowrap;
+
+  transition: all 0.2s ease;
+}
+
+.kudos-cta > a:hover {
+  background: #6341bd;
+
+  transform: translateY(-1px);
+}
+
+.kudos-cta > a span {
+  font-size: 15px;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+
+  .kudos-list {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+@media (max-width: 850px) {
+
+  .kudos-hero {
+    padding: 32px;
+  }
+
+  .kudos-hero-decoration {
+    opacity: 0.5;
+  }
+
+  .kudos-filter-body {
+    grid-template-columns: 1fr;
+  }
+
+  .kudos-select-box {
+    width: 100%;
+  }
+
+}
+
+
+@media (max-width: 700px) {
+
+  .kudos-list {
+    grid-template-columns: 1fr;
+
+    padding: 15px;
+  }
+
+  .kudos-item {
+    min-height: auto;
+  }
+
+}
+
+
+@media (max-width: 650px) {
+
+  .kudos-page-header h1 {
+    font-size: 26px;
+  }
+
+  .kudos-page-header p {
+    font-size: 13px;
+  }
+
+  .kudos-hero {
+    min-height: auto;
+
+    padding: 28px 24px;
+  }
+
+  .kudos-hero h2 {
+    font-size: 28px;
+  }
+
+  .kudos-hero-content > p {
+    font-size: 13px;
+  }
+
+  .kudos-hero-decoration {
+    display: none;
+  }
+
+  .kudos-filter-header,
+  .kudos-card-header {
+    padding: 17px 15px 14px;
+  }
+
+  .kudos-filter-header h2,
+  .kudos-card-header h2 {
+    font-size: 16px;
+  }
+
+  .kudos-filter-body {
+    padding: 15px;
+  }
+
+  .kudos-tags-section {
+    padding: 4px 15px 15px;
+  }
+
+  .kudos-cta {
+    align-items: flex-start;
+
+    flex-wrap: wrap;
+  }
+
+  .kudos-cta-content {
+    min-width: 180px;
+  }
+
+  .kudos-cta > a {
+    margin-left: 57px;
+  }
+
+}
+
+
+/* KUDOS CARD DETAILS */
+
+.kudos-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.kudos-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.kudos-item-label {
+  color: #8965c8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.kudos-people-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.kudos-person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kudos-person-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.kudos-person-details strong {
+  color: #40334f;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.kudos-person-details small {
+  color: #968ba3;
+  font-size: 9px;
+}
+
+.kudos-person-role {
+  color: #a397b5;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.kudos-people-arrow {
+  color: #9875d0;
+  text-align: center;
+}
+
+.receiver-avatar {
+  background: #e8edff;
+  color: #6076c8;
+}
+
+.kudos-message-box {
+  margin: 14px 0 12px;
+  padding: 13px 14px;
+  border: 1px solid #e9e2f5;
+  border-left: 4px solid #8965d2;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #faf8ff, #f5f2fc);
+}
+
+.kudos-message-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #8060bd;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.kudos-message {
+  margin: 0;
+  color: #463b57;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.kudos-actions {
+  margin-top: 10px;
+}
+
+.report-btn,
+.report-submit-btn,
+.report-cancel-btn {
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.report-btn {
+  border: 1px solid #e8e1f0;
+  background: white;
+  color: #7960a7;
+}
+
+.report-btn:hover {
+  background: #f5f0ff;
+}
+
+.report-form {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #e9e2f5;
+  border-radius: 9px;
+  background: #faf8fe;
+}
+
+.report-form h4 {
+  margin-bottom: 9px;
+  color: #40334f;
+  font-size: 12px;
+}
+
+.report-form textarea {
+  width: 100%;
+  min-height: 75px;
+  padding: 9px;
+  border: 1px solid #e5dfed;
+  border-radius: 7px;
+  outline: none;
+  resize: vertical;
+  font: inherit;
+  font-size: 11px;
+}
+
+.report-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.report-submit-btn {
+  border: 0;
+  background: #7652d1;
+  color: white;
+}
+
+.report-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.report-cancel-btn {
+  border: 1px solid #e5dfed;
+  background: white;
+  color: #766b83;
+}
+
+.kudos-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 12px 15px;
+  border: 1px solid #ccebdc;
+  border-radius: 9px;
+  background: #f1fbf5;
+  color: #23835c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .kudos-people-row {
+    grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .kudos-person {
+    gap: 6px;
+  }
+
+  .kudos-person-details strong {
+    font-size: 10px;
+  }
+
+  .kudos-person-details small {
+    font-size: 8px;
+  }
+
+  .kudos-avatar {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+
+/* COMPACT KUDOS CARDS */
+
+.kudos-item {
+  padding: 13px;
+  gap: 8px;
+  min-height: auto;
+  border-radius: 12px;
+}
+
+.kudos-item-top {
+  margin-bottom: 8px;
+}
+
+.kudos-people-row {
+  gap: 6px;
+}
+
+.kudos-avatar {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 9px;
+}
+
+.kudos-person {
+  gap: 7px;
+}
+
+.kudos-person-details strong {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.kudos-person-details small {
+  font-size: 9px;
+}
+
+/* SMALLER MESSAGE BOX */
+
+.kudos-message-box {
+  width: 100%;
+  margin: 9px 0;
+  padding: 9px 11px;
+  border: 1px solid #eee8f7;
+  border-left: 3px solid #9875d5;
+  border-radius: 8px;
+  background: #faf8fd;
+  box-shadow: none;
+}
+
+.kudos-message-label {
+  margin-bottom: 5px;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.kudos-message {
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* COMPACT TAGS */
+
+.kudos-item-tags {
+  gap: 5px;
+}
+
+.kudos-item-tags span {
+  padding: 4px 8px;
+  font-size: 9px;
+}
+
+/* SMALLER FOOTER */
+
+.kudos-footer {
+  margin-top: 7px;
+}
+
+.kudos-footer small {
+  font-size: 9px;
+}
+
+/* TRANSPARENT REPORT BUTTON */
+
+.report-btn {
+  padding: 6px 12px;
+  border: 1px solid #e5dcef;
+  border-radius: 7px;
+  background: transparent;
+  color: #ed1c1c;
+  font-size: 10px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  background-color: rgba(240, 12, 12, 0.112);
+  border-color: rgba(255, 0, 0, 0.286);
+}
+
+.report-btn:hover {
+  border-color: #bda8e4;
+  background: #f8f5fd;
+  color: #6846b2;
+}
+
+/* COMPACT REPORT FORM */
+
+.report-form {
+  margin-top: 9px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.report-form textarea {
+  min-height: 65px;
+  font-size: 11px;
+}
+
+.kudos-message-box {
+  margin: 9px 0;
+  padding: 10px 12px;
+  border: 1px solid #eee8f5;
+  border-left: 1px solid #eee8f5;
+  border-radius: 9px;
+  background: #faf9fd;
+  box-shadow: none;
+}
+
+/* COMPACT RECTANGULAR MESSAGE BOX */
+
+.kudos-message-box {
+  width: 100%;
+  min-height: auto;
+  margin: 7px 0;
+  padding: 7px 11px;
+  border: 1px solid #eee8f5;
+  border-radius: 7px;
+  background: #faf9fd;
+  box-shadow: none;
+}
+
+.kudos-message-label {
+  margin-bottom: 3px;
+  font-size: 8px;
+  line-height: 1.2;
+}
+
+.kudos-message {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 200px;
+}
+.kudos-message-box {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 7px 12px;
+  margin: 7px 0;
+  border: 1px solid #eee8f5;
+  border-radius: 6px;
+  background: #faf9fd;
+  box-sizing: border-box;
+}
+
+.kudos-message-label {
+  margin-bottom: 3px;
+  font-size: 8px;
+}
+
+.kudos-message {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+
+/* REPORTED BUTTON */
+
+.report-btn.reported-btn,
+.report-btn.reported-btn:hover,
+.report-btn.reported-btn:focus,
+.report-btn.reported-btn:active {
+  background-color: rgba(240, 12, 12, 0.112);
+  border-color: rgba(255, 0, 0, 0.286);
+  color: #ed1c1c;
+  cursor: not-allowed;
+  opacity: 1;
+  box-shadow: none;
+  transform: none;
+}
+
+/* REPORT BUTTON HOVER */
+
+.report-btn:not(:disabled):hover {
+  border-color: rgba(255, 0, 0, 0.286);
+  background-color: rgba(240, 12, 12, 0.112);
+  color: #ed1c1c;
+}
+
+/* REVERT BUTTON */
+
+.report-cancel-btn {
+  cursor: pointer;
+}
+
+.report-cancel-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+
+/* REPORT ACTION BUTTONS */
+
+.kudos-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.report-action-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.report-btn.reported-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 6px 12px;
+  margin: 0;
+  border: 1px solid rgba(255, 0, 0, 0.286);
+  border-radius: 7px;
+  background-color: rgba(240, 12, 12, 0.112);
+  color: #ed1c1c;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.report-cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 6px 12px;
+  margin: 0;
+  border: 1px solid #e5dfed;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #766b83;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.report-cancel-btn:hover:not(:disabled) {
+  border-color: #cbb9e8;
+  background: #f7f3ff;
+  color: #6846b2;
+}
+
+.report-cancel-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.report-btn:disabled {
+  cursor: not-allowed;
+}
+
+.report-action-group button {
+  flex-shrink: 0;
+}

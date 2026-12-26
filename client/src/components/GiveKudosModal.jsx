@@ -28,7 +28,7 @@ function GiveKudosModal({ onClose, onSubmit }) {
         }
 
         const response = await fetch(
-          "http://127.0.0.1:8000/api/tags/",
+          "https://kudos-wall.onrender.com/api/tags/",
           {
             method: "GET",
             headers: {
@@ -86,7 +86,7 @@ function GiveKudosModal({ onClose, onSubmit }) {
         }
 
         const url =
-          `http://127.0.0.1:8000/api/users/search?search=` +
+          `https://kudos-wall.onrender.com/api/users/search?search=` +
           encodeURIComponent(search.trim());
 
         const response = await fetch(url, {

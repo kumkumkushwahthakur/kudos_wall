@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
-import "../css/profile.css";
+import "./kudosWall.css";
+
+const API_URL = "https://kudos-wall.onrender.com/api";
 
 function KudosWall() {
   const [kudos, setKudos] = useState([]);
   const [availableTags, setAvailableTags] = useState([]);
+  const [reportedKudosIds, setReportedKudosIds] = useState([]);
   const [search, setSearch] = useState("");
   const [tag, setTag] = useState("All");
   const [campus, setCampus] = useState("All Campuses");
@@ -21,8 +24,14 @@ function KudosWall() {
 
   function getCurrentUserId() {
     try {
+      if (!token) return null;
+
       const payload = JSON.parse(
-        atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))
+        atob(
+          token.split(".")[1]
+            .replace(/-/g, "+")
+            .replace(/_/g, "/")
+        )
       );
 
       return payload.user_id ?? payload.id ?? payload.sub;
@@ -33,15 +42,28 @@ function KudosWall() {
 
   const currentUserId = getCurrentUserId();
 
+  function getInitial(name) {
+    return name?.charAt(0)?.toUpperCase() || "?";
+  }
+
+  function formatDate(date) {
+    return new Date(date).toLocaleString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
+
   function canWithdraw(item) {
     const isMyKudos =
       String(item.giver_id) === String(currentUserId);
 
     const createdAt = new Date(item.created_at).getTime();
-    const now = Date.now();
 
     const withinTenMinutes =
-      now - createdAt <= 10 * 60 * 1000;
+      Date.now() - createdAt <= 10 * 60 * 1000;
 
     return isMyKudos && withinTenMinutes;
   }
@@ -128,7 +150,7 @@ function KudosWall() {
 
       if (tag !== "All") {
         const selectedTag = availableTags.find(
-          item => item.name === tag
+          (item) => item.name === tag
         );
 
         if (selectedTag) {
@@ -139,7 +161,7 @@ function KudosWall() {
       params.append("limit", "100");
 
       const response = await fetch(
-        `http://127.0.0.1:8000/api/kudos/?${params.toString()}`,
+        `${API_URL}/kudos/?${params.toString()}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -147,17 +169,221 @@ function KudosWall() {
         }
       );
 
+      const data = await response.json();
+
       if (!response.ok) {
-        throw new Error("Unable to load Kudos Wall.");
+        throw new Error(
+          data.detail || "Unable to load Kudos Wall."
+        );
       }
 
-      const data = await response.json();
       setKudos(data.kudos || []);
 
     } catch (err) {
+      console.error("Kudos loading error:", err);
       setError(err.message);
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function fetchMyReports() {
+    try {
+      if (!token) return;
+
+      const response = await fetch(
+        `${API_URL}/reports/my`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || "Unable to load your reports."
+        );
+      }
+
+      const activeReportIds = (data.kudos_ids || []).map(Number);
+
+      setReportedKudosIds(activeReportIds);
+
+      setReportingKudosId((previous) => {
+        if (
+          previous !== null &&
+          activeReportIds.includes(Number(previous))
+        ) {
+          return null;
+        }
+
+        return previous;
+      });
+    } catch (err) {
+      console.error("My reports loading error:", err);
+    }
+  }
+
+  async function withdrawKudos(kudosId) {
+    try {
+      setError("");
+
+      const response = await fetch(
+        `${API_URL}/kudos/${kudosId}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || "Unable to withdraw Kudos."
+        );
+      }
+
+      await fetchKudos();
+
+      window.dispatchEvent(new Event("kudos-updated"));
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  async function submitReport(kudosId) {
+    try {
+      setReportError("");
+      setReportMessage("");
+
+      const reason = reportReason.trim();
+
+      if (reason.length < 5) {
+        setReportError(
+          "Please enter a reason with at least 5 characters."
+        );
+        return;
+      }
+
+      if (reason.length > 500) {
+        setReportError(
+          "Report reason cannot exceed 500 characters."
+        );
+        return;
+      }
+
+      setReportLoading(true);
+      setReportActionKudosId(kudosId);
+
+      const response = await fetch(
+        `${API_URL}/reports/`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            kudos_id: kudosId,
+            reason,
+          }),
+        }
+      );
+
+      const responseText = await response.text();
+
+      let data = {};
+
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        data = {
+          detail: responseText || "Unknown server response",
+        };
+      }
+
+      if (!response.ok) {
+        const errorMessage =
+          typeof data.detail === "string"
+            ? data.detail
+            : JSON.stringify(data.detail || data);
+
+        throw new Error(
+          errorMessage || "Unable to submit report."
+        );
+      }
+
+      // Immediately update the UI after successful submission.
+      setReportedKudosIds((previous) => {
+        if (previous.includes(Number(kudosId))) {
+          return previous;
+        }
+
+        return [...previous, Number(kudosId)];
+      });
+
+      setReportMessage(
+        data.message || "Report submitted successfully!"
+      );
+
+      setReportReason("");
+      setReportingKudosId(null);
+
+      await fetchMyReports();
+    } catch (err) {
+      console.error("Report submission failed:", err);
+      setReportError(err.message);
+    } finally {
+      setReportLoading(false);
+      setReportActionKudosId(null);
+    }
+  }
+
+  async function withdrawReport(kudosId) {
+    try {
+      setReportError("");
+      setReportMessage("");
+      setReportLoading(true);
+      setReportActionKudosId(kudosId);
+
+      const response = await fetch(
+        `${API_URL}/reports/my/${kudosId}/withdraw`,
+        {
+          method: "PATCH",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || "Unable to revert report."
+        );
+      }
+
+      setReportedKudosIds((previous) =>
+        previous.filter(
+          (id) => Number(id) !== Number(kudosId)
+        )
+      );
+
+      setReportMessage("Report reverted successfully!");
+
+      await fetchMyReports();
+    } catch (err) {
+      setReportError(err.message);
+    } finally {
+      setReportLoading(false);
+      setReportActionKudosId(null);
     }
   }
 
@@ -165,7 +391,7 @@ function KudosWall() {
     async function fetchTags() {
       try {
         const response = await fetch(
-          "http://127.0.0.1:8000/api/tags/",
+          `${API_URL}/tags/`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -173,24 +399,53 @@ function KudosWall() {
           }
         );
 
-        if (response.ok) {
-          const data = await response.json();
-          setAvailableTags(data);
+        if (!response.ok) {
+          throw new Error("Unable to load tags.");
         }
+
+        const data = await response.json();
+        setAvailableTags(data);
       } catch (err) {
         console.error("Tags loading failed:", err);
       }
     }
 
-    fetchTags();
+    if (token) {
+      fetchTags();
+      fetchMyReports();
+    }
   }, [token]);
 
   useEffect(() => {
     fetchKudos();
   }, [campus, tag, availableTags]);
 
+  // Refresh reports periodically so admin actions are reflected.
   useEffect(() => {
-    const refresh = () => fetchKudos();
+    if (!token) return;
+
+    const refreshReports = () => {
+      fetchMyReports();
+    };
+
+    const intervalId = setInterval(
+      refreshReports,
+      5000
+    );
+
+    window.addEventListener("focus", refreshReports);
+
+    return () => {
+      clearInterval(intervalId);
+      window.removeEventListener("focus", refreshReports);
+    };
+  }, [token]);
+
+  useEffect(() => {
+    const refresh = () => {
+      fetchKudos();
+      fetchMyReports();
+    };
 
     window.addEventListener("kudos-updated", refresh);
 
@@ -199,64 +454,144 @@ function KudosWall() {
     };
   }, [campus, tag, availableTags]);
 
-  const filteredKudos = kudos.filter(item => {
+  const filteredKudos = kudos.filter((item) => {
     const value = search.trim().toLowerCase();
 
     if (!value) return true;
 
     return (
-      item.message.toLowerCase().includes(value) ||
-      item.giver_name.toLowerCase().includes(value) ||
-      item.receiver_name.toLowerCase().includes(value)
+      (item.message || "").toLowerCase().includes(value) ||
+      (item.giver_name || "").toLowerCase().includes(value) ||
+      (item.receiver_name || "").toLowerCase().includes(value)
     );
   });
 
   return (
-    <div>
-      <div className="page-intro">
-        <h1>Kudos Wall</h1>
-        <p>
-          A space to celebrate the amazing people and contributions
-          across our community.
-        </p>
+    <div className="kudos-page">
+
+      <div className="kudos-page-header">
       </div>
 
-      <div className="wall-toolbar">
-        <input
-          type="text"
-          placeholder="Search kudos or people..."
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-        />
+      <section className="kudos-hero">
+        <div className="kudos-hero-content">
+          <div className="kudos-hero-label">
+            <span>✦</span>
+            COMMUNITY APPRECIATION
+          </div>
 
-        <select
-          value={campus}
-          onChange={e => setCampus(e.target.value)}
-        >
-          <option>All Campuses</option>
-          <option>Sarjapur</option>
-          <option>Pune</option>
-          <option>Dantewada</option>
-          <option>Jashpur</option>
-          <option>Raipur</option>
-          <option>Kishanganj</option>
-          <option>Himachal Pradesh</option>
-        </select>
-      </div>
+          <h2>
+            Celebrate the people
+            <br />
+            who make a difference.
+          </h2>
 
-      <div className="filter-row">
-        {["All", ...availableTags.map(item => item.name)].map(item => (
-          <button
-            key={item}
-            className={tag === item ? "filter-chip active" : "filter-chip"}
-            onClick={() => setTag(item)}
-          >
-            {item}
-          </button>
-        ))}
-      </div>
+          <p>
+            Explore appreciation shared across the community.
+            Search, filter and discover the moments that matter.
+          </p>
+        </div>
 
-      {error && <p className="form-error">{error}</p>}
+        <div className="kudos-hero-decoration">
+          <div className="kudos-circle-one"></div>
+          <div className="kudos-circle-two"></div>
+          <div className="kudos-star">✦</div>
+          <div className="kudos-heart">♡</div>
+        </div>
+      </section>
+
+      {error && (
+        <div className="kudos-error">
+          <span>!</span>
+          {error}
+        </div>
+      )}
+
+      {reportMessage && (
+        <div className="kudos-success">
+          <span>✓</span>
+          {reportMessage}
+        </div>
+      )}
+
+      {reportError && (
+        <div className="kudos-error">
+          <span>!</span>
+          {reportError}
+        </div>
+      )}
+
+      <section className="kudos-filter-card">
+        <div className="kudos-filter-header">
+          <div>
+            <span className="kudos-section-label">EXPLORE</span>
+            <h2>Find Appreciation</h2>
+            <p>Search and filter kudos from your community.</p>
+          </div>
+        </div>
+
+        <div className="kudos-filter-body">
+          <div className="kudos-search-box">
+            <span>⌕</span>
+            <input
+              type="text"
+              placeholder="Search kudos or people..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+
+          <div className="kudos-select-box">
+            <select
+              value={campus}
+              onChange={(e) => setCampus(e.target.value)}
+            >
+              <option>All Campuses</option>
+              <option>Sarjapur</option>
+              <option>Pune</option>
+              <option>Dantewada</option>
+              <option>Jashpur</option>
+              <option>Raipur</option>
+              <option>Kishanganj</option>
+              <option>Himachal Pradesh</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="kudos-tags-section">
+          <span className="kudos-filter-label">FILTER BY TAG</span>
+
+          <div className="kudos-tag-list">
+            {[
+              "All",
+              ...availableTags.map((item) => item.name),
+            ].map((item) => (
+              <button
+                type="button"
+                key={item}
+                className={
+                  tag === item ? "kudos-tag active" : "kudos-tag"
+                }
+                onClick={() => setTag(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="kudos-wall-card"/>
+        <div className="kudos-card-header">
+          <div>
+            <span className="kudos-section-label">COMMUNITY</span>
+            <h2>Recent Appreciation</h2>
+            <p>The latest kudos shared by community members.</p>
+          </div>
+
+          <div className="kudos-count">
+            {filteredKudos.length} kudos
+          </div>
+        </div>
 
       {reportMessage && (
         <p className="form-success">{reportMessage}</p>
@@ -268,41 +603,75 @@ function KudosWall() {
 
       <section className="content-card wall-container">
         {loading ? (
-          <div className="empty-state">
-            <h3>Loading kudos...</h3>
+          <div className="kudos-loading">
+            <div className="kudos-loader"></div>
+            <p>Loading kudos...</p>
           </div>
         ) : filteredKudos.length > 0 ? (
-          <div className="wall-kudos-list">
-            {filteredKudos.map(item => (
-              <div className="wall-kudos-item" key={item.id}>
-                <div className="wall-kudos-avatar">
-                  {item.giver_name.charAt(0).toUpperCase()}
+          <div className="kudos-list">
+            {filteredKudos.map((item) => (
+              <div className="kudos-item" key={item.id}>
+
+                <div className="kudos-item-top">
+                  <span className="kudos-item-label">
+                    APPRECIATION
+                  </span>
+                  <span className="kudos-heart">♡</span>
                 </div>
 
-                <div className="wall-kudos-content">
-                  <h3>
-                    {item.giver_name}
-                    <span> appreciated </span>
-                    {item.receiver_name}
-                  </h3>
+                <div className="kudos-people-row">
 
-                  <p>{item.message}</p>
+                  <div className="kudos-person">
+                    <div className="kudos-avatar">
+                      {getInitial(item.giver_name)}
+                    </div>
 
-                  <div className="wall-kudos-meta">
-                    <span>{item.giver_campus}</span>
-                    <span>→</span>
-                    <span>{item.receiver_campus}</span>
+                    <div className="kudos-person-details">
+                      <span className="kudos-person-role">FROM</span>
+                      <strong>{item.giver_name}</strong>
+                      <small>
+                        {item.giver_campus || "Campus not available"}
+                      </small>
+                    </div>
                   </div>
 
-                  <div className="recent-kudos-tags">
-                    {item.tags.map(itemTag => (
-                      <span key={itemTag.id}>{itemTag.name}</span>
-                    ))}
+                  <div className="kudos-people-arrow">→</div>
+
+                  <div className="kudos-person">
+                    <div className="kudos-avatar receiver-avatar">
+                      {getInitial(item.receiver_name)}
+                    </div>
+
+                    <div className="kudos-person-details">
+                      <span className="kudos-person-role">TO</span>
+                      <strong>{item.receiver_name}</strong>
+                      <small>
+                        {item.receiver_campus || "Campus not available"}
+                      </small>
+                    </div>
                   </div>
 
-                  <small>
-                    {new Date(item.created_at).toLocaleString("en-IN")}
-                  </small>
+                </div>
+
+                <div className="kudos-message-box">
+                  <span className="kudos-message-label">
+                    MESSAGE
+                  </span>
+                  <p className="kudos-message">
+                    “{item.message}”
+                  </p>
+                </div>
+
+                <div className="kudos-item-tags">
+                  {item.tags?.map((itemTag) => (
+                    <span key={itemTag.id}>
+                      {itemTag.name}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="kudos-footer">
+                  <small>{formatDate(item.created_at)}</small>
 
                   <div className="kudos-actions">
                     {canWithdraw(item) && (
@@ -363,22 +732,134 @@ function KudosWall() {
                     </div>
                   )}
                 </div>
+
+                {String(item.giver_id) !== String(currentUserId) && (
+                  <>
+                    <div className="kudos-actions">
+                      {reportedKudosIds.includes(Number(item.id)) ? (
+                        <div className="report-action-group">
+                          <button
+                            type="button"
+                            className="report-btn reported-btn"
+                            disabled
+                            title="You have already reported this Kudos"
+                          >
+                            Reported
+                          </button>
+
+                          <button
+                            type="button"
+                            className="report-cancel-btn"
+                            disabled={
+                              reportLoading &&
+                              Number(reportActionKudosId) === Number(item.id)
+                            }
+                            onClick={() => withdrawReport(item.id)}
+                          >
+                            {reportLoading &&
+                            Number(reportActionKudosId) === Number(item.id)
+                              ? "Reverting..."
+                              : "Revert Report"}
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          className="report-btn"
+                          disabled={reportLoading}
+                          onClick={() => {
+                            if (reportingKudosId === item.id) {
+                              setReportingKudosId(null);
+                              setReportReason("");
+                              setReportError("");
+                              return;
+                            }
+
+                            setReportingKudosId(item.id);
+                            setReportReason("");
+                            setReportError("");
+                            setReportMessage("");
+                          }}
+                        >
+                          Report
+                        </button>
+                      )}
+                    </div>
+
+                    {reportingKudosId === item.id && (
+                      <div className="report-form">
+                        <h4>Report this Kudos</h4>
+
+                        <textarea
+                          placeholder="Enter the reason for reporting..."
+                          value={reportReason}
+                          maxLength={500}
+                          onChange={(e) => setReportReason(e.target.value)}
+                        />
+
+                        <div className="report-form-actions">
+                          <button
+                            type="button"
+                            className="report-submit-btn"
+                            onClick={() => submitReport(item.id)}
+                            disabled={reportLoading}
+                          >
+                            {reportLoading ? "Submitting..." : "Submit Report"}
+                          </button>
+
+                          <button
+                            type="button"
+                            className="report-cancel-btn"
+                            disabled={reportLoading}
+                            onClick={() => {
+                              setReportingKudosId(null);
+                              setReportReason("");
+                              setReportError("");
+                            }}
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </>
+                )}
+
               </div>
             ))}
           </div>
         ) : (
-          <div className="empty-state">
-            <div className="empty-icon">♡</div>
-            <h2>No kudos found</h2>
+          <div className="kudos-empty">
+            <div className="kudos-empty-icon">♡</div>
+            <h3>No kudos found</h3>
             <p>
-              Try another search or filter, or be the first to appreciate
-              someone!
+              Try another search or filter, or be the first to
+              appreciate someone!
             </p>
           </div>
         )}
       </section>
+
+      <section className="kudos-cta">
+        <div className="kudos-cta-icon">✦</div>
+
+        <div className="kudos-cta-content">
+          <h2>
+            Appreciation makes a community stronger.
+          </h2>
+          <p>
+            Take a moment to recognize someone's contribution.
+          </p>
+        </div>
+
+        <a href="/kudos">
+          Give Kudos <span>→</span>
+        </a>
+      </section>
+
     </div>
   );
 }
+
 
 export default KudosWall;

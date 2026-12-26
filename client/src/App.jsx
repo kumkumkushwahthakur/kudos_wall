@@ -7,8 +7,10 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
 import KudosWall from "./pages/KudosWall";
 import Leaderboard from "./pages/Leaderboard";
-import People from "./pages/People";
+import Student from "./pages/Student";
 import Profile from "./pages/Profile";
+import UserProfile from "./pages/UserProfile";
+import Notifications from "./pages/Notifications";
 
 import Reports from "./pages/Reports";
 import ManageCampuses from "./pages/ManageCampuses";
@@ -16,8 +18,9 @@ import ManageRoles from "./pages/ManageRoles";
 import Digests from "./pages/Digests";
 
 import Login from "./pages/Login";
-import Signup from "./pages/Signup";
+import Signup from "./utils/Signup";
 
+import "./pages/leaderboard.css";
 import "./App.css";
 
 function App() {
@@ -35,13 +38,20 @@ function App() {
           }
         >
           <Route element={<Layout />}>
-            <Route path="/" element={<Navigate to="/home" replace />} />
+            <Route
+              path="/"
+              element={<Navigate to="/home" replace />}
+            />
 
             <Route path="/home" element={<Home />} />
             <Route path="/kudos" element={<KudosWall />} />
             <Route path="/leaderboard" element={<Leaderboard />} />
-            <Route path="/people" element={<People />} />
+
+            <Route path="/people" element={<Student />} />
+            <Route path="/people/:userId" element={<UserProfile />} />
+
             <Route path="/profile" element={<Profile />} />
+            <Route path="/notifications" element={<Notifications />} />
 
             <Route
               element={
@@ -51,6 +61,7 @@ function App() {
               }
             >
               <Route path="/reports" element={<Reports />} />
+              <Route path="/digests" element={<Digests />} />
             </Route>
 
             <Route
@@ -62,16 +73,19 @@ function App() {
                 path="/manage-campuses"
                 element={<ManageCampuses />}
               />
+
               <Route
                 path="/manage-roles"
                 element={<ManageRoles />}
               />
-              <Route path="/digests" element={<Digests />} />
             </Route>
           </Route>
         </Route>
 
-        <Route path="*" element={<Navigate to="/home" replace />} />
+        <Route
+          path="*"
+          element={<Navigate to="/home" replace />}
+        />
       </Routes>
     </BrowserRouter>
   );

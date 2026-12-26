@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Sidebar from "./Sidebar";
@@ -7,20 +6,47 @@ import GiveKudosModal from "./GiveKudosModal";
 function Layout() {
   const [showModal, setShowModal] = useState(false);
   const [notification, setNotification] = useState("");
-
-  const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [notifications, setNotifications] = useState([]);
   const [showNotifications, setShowNotifications] = useState(false);
 
   const location = useLocation();
 
-  const titles = {
-    "/home": "Home",
-    "/kudos": "Kudos Wall",
-    "/leaderboard": "Leaderboard",
-    "/people": "People",
-    "/profile": "My Profile"
-  };
+  useEffect(() => {
+    async function fetchUnreadCount() {
+      try {
+        const token = localStorage.getItem("token");
+
+        if (!token) return;
+
+        const response = await fetch(
+          "https://kudos-wall.onrender.com/api/notifications/unread-count",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+        setUnreadCount(data.unread_count);
+      } catch (error) {
+        console.error("Notification count error:", error);
+      }
+    }
+
+    fetchUnreadCount();
+
+    window.addEventListener("focus", fetchUnreadCount);
+    window.addEventListener("notifications-updated", fetchUnreadCount);
+
+    return () => {
+      window.removeEventListener("focus", fetchUnreadCount);
+      window.removeEventListener("notifications-updated", fetchUnreadCount);
+    };
+  }, []);
 
   // Fetch notifications and unread count
   const fetchNotifications = useCallback(async () => {
@@ -145,14 +171,17 @@ function Layout() {
   async function handleKudosSubmit(kudosData) {
     const token = localStorage.getItem("token");
 
-    const response = await fetch("http://127.0.0.1:8000/api/kudos/", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(kudosData),
-    });
+    const response = await fetch(
+      "https://kudos-wall.onrender.com/api/kudos/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(kudosData),
+      }
+    );
 
     const data = await response.json();
 
@@ -178,13 +207,6 @@ function Layout() {
 
         {/* Top Header */}
         <header className="topbar">
-          <div>
-            <small>
-              Workspace / {titles[location.pathname] || "Page"}
-            </small>
-            <h2>{titles[location.pathname] || "Page"}</h2>
-          </div>
-
           <div className="topbar-actions">
 
             {/* Notification Bell */}
@@ -205,10 +227,12 @@ function Layout() {
 
             {/* Give Kudos Button */}
             <button
-              className="primary-btn"
+              type="button"
+              className="primary-btn give-kudos-btn"
               onClick={() => setShowModal(true)}
             >
-              + Give Kudos
+              <span className="give-kudos-icon">＋</span>
+              Give Kudos
             </button>
 
           </div>
@@ -216,9 +240,19 @@ function Layout() {
 
         {/* Success Toast */}
         {notification && (
-          <div className="toast">
-            {notification}
-            <button onClick={() => setNotification("")}>×</button>
+          <div className="toast" role="status">
+            <span className="toast-message">
+              <span className="toast-success-icon">✓</span>
+              {notification}
+            </span>
+
+            <button
+              type="button"
+              aria-label="Dismiss notification"
+              onClick={() => setNotification("")}
+            >
+              ×
+            </button>
           </div>
         )}
 
